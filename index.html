@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Analytica84 — Join the Movement</title>
+    <title>Analytica84 — We See What Markets Hide</title>
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <style>
@@ -347,6 +347,51 @@
         @media(max-width: 600px) {
             .nav-links { display: none; }
         }
+    
+        /* ===== DAY 1 ADDITIONS ===== */
+        .sec { max-width: 1100px; margin: 0 auto 64px; padding: 0 20px; }
+        .sec-head { text-align: center; margin-bottom: 26px; }
+        .sec-kicker { display: inline-block; color: #ff1493; font-size: .72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; border: 1px solid rgba(255,20,147,.3); padding: 4px 12px; border-radius: 4px; margin-bottom: 14px; }
+        .sec-head h2 { font-size: clamp(1.6rem, 4vw, 2.5rem); font-weight: 900; color: #fff; line-height: 1.15; margin-bottom: 12px; }
+        .sec-head p { color: #aeb9c5; font-size: 1.02rem; line-height: 1.7; max-width: 680px; margin: 0 auto; }
+        .proof-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .pcard { background: #000; border: 1px solid rgba(0,255,255,.34); border-radius: 16px; padding: 24px 26px; }
+        .pcard .big { font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 900; letter-spacing: -.04em; color: #00e5ff; line-height: 1.05; }
+        .pcard .what { font-size: 1.05rem; color: #f4f7fa; margin-top: 8px; line-height: 1.4; }
+        .pcard .what small { display: block; color: #aeb9c5; font-size: .8rem; margin-top: 6px; }
+        .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 22px; }
+        .chip { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #ffea00; border: 1px solid rgba(255,234,0,.45); border-radius: 99px; padding: 7px 14px; background: #000; }
+        .chip.cy { color: #00e5ff; border-color: rgba(0,229,255,.45); }
+        .chip.pk { color: #ff1493; border-color: rgba(255,20,147,.5); }
+        .now-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .ncard { background: #000; border: 1px solid rgba(255,20,147,.45); border-radius: 16px; padding: 22px 24px; }
+        .ncard .big { font-size: clamp(2rem, 4.5vw, 2.8rem); font-weight: 900; letter-spacing: -.04em; line-height: 1.05; }
+        .ncard .big.c1 { color: #00e676; } .ncard .big.c2 { color: #00e5ff; } .ncard .big.c3 { color: #ffea00; } .ncard .big.c4 { color: #ff9100; }
+        .ncard .nm { font-size: 1rem; font-weight: 800; color: #f4f7fa; margin-top: 8px; }
+        .ncard .def { font-size: .92rem; color: #c0c8d8; line-height: 1.55; margin-top: 6px; }
+        .now-foot { text-align: center; color: #8a8a9a; font-size: .85rem; line-height: 1.7; margin-top: 18px; }
+        .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .hcard { background: #000; border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 22px 24px; }
+        .hcard .stick { width: 44px; height: 8px; border-radius: 99px; transform: rotate(-18deg); margin-bottom: 16px; }
+        .hcard h3 { font-size: 1.1rem; font-weight: 800; color: #fff; margin-bottom: 8px; }
+        .hcard p { font-size: .93rem; color: #c0c8d8; line-height: 1.55; }
+        .how-note { text-align: center; color: #aeb9c5; font-size: .95rem; margin-top: 16px; }
+        .doors-sec { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .doors-sec .doors-note, .doors-sec .trial { grid-column: 1/-1; }
+        .inv { background: #000; border: 1px solid rgba(138,43,226,.5); border-radius: 16px; padding: 34px 28px; text-align: center; position: relative; overflow: hidden; }
+        .inv::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg,#ff1744,#ff9100,#ffea00,#00e676,#00bfff,#651fff,#ff1493); }
+        .inv h2 { font-size: clamp(1.5rem, 3.6vw, 2.2rem); font-weight: 900; color: #fff; margin-bottom: 10px; }
+        .inv p { color: #c0c8d8; font-size: 1rem; line-height: 1.7; max-width: 600px; margin: 0 auto 22px; }
+        .inv .ix-btn { padding: 16px 44px; font-size: 1.05rem; }
+        .risk { color: #8a8a9a; font-size: .8rem; line-height: 1.7; max-width: 760px; margin: 0 auto 14px; }
+        footer .risk { color: #8a8a9a; }
+        @media(max-width: 860px) {
+            .proof-grid, .now-grid, .how-grid { grid-template-columns: 1fr; }
+            .doors-sec { grid-template-columns: 1fr; }
+            .doors-sec .door-paid { order: -1; }
+            .doors-sec .doors-note { order: 2; }
+            .doors-sec .trial { order: 3; }
+        }
     </style>
 </head>
 <body>
@@ -364,9 +409,10 @@
         <div class="nav-links">
             <a href="scorecard.html" data-en="Performance" data-es="Rendimiento">Performance</a>
         </div>
-        <a href="https://www.tiktok.com/@analytica84" target="_blank" class="nav-cta" data-en="Watch Live →" data-es="Ver En Vivo →">Watch Live →</a>
+        <a href="https://www.youtube.com/@williamanalytica84" target="_blank" class="nav-cta" data-en="Watch Live →" data-es="Ver En Vivo →">Watch Live →</a>
     </nav>
 
+    <!-- 1 TOP -->
     <section class="hero">
         <div class="hero-badge">
             <span class="pulse"></span>
@@ -374,15 +420,10 @@
         </div>
         <h1 data-en="We See What<br>Markets Hide." data-es="Vemos Lo Que<br>Los Mercados Esconden.">We See What<br>Markets Hide.</h1>
         <div class="hero-tag" data-en="Analytica84 — Intermarket Forward-Looking Intelligence" data-es="Analytica84 — Inteligencia Intermercado con Visión de Futuro">Analytica84 — Intermarket Forward-Looking Intelligence</div>
-        <p class="hero-sub" data-en="The system that called the moves before they happened. See the proof on <strong style='color:#fff;'>@analytica84</strong> — 4 years of live calls. Now tracking crypto in real time." data-es="El sistema que predijo los movimientos antes de que sucedieran. Ve la prueba en <strong style='color:#fff;'>@analytica84</strong> — 4 años de llamadas en vivo. Ahora rastreando cripto en tiempo real.">
-            The system that called the moves before they happened.
-            See the proof on <strong style="color:#fff;">@analytica84</strong> — 4 years of live calls.
-            Now tracking crypto in real time.
-        </p>
-        <a href="https://www.tiktok.com/@analytica84" target="_blank" class="hero-proof" data-en="📹 Proof of Concept — Watch on TikTok →" data-es="📹 Prueba de Concepto — Ver en TikTok →">📹 Proof of Concept — Watch on TikTok →</a>
+        <p class="hero-sub" data-en="The system that called the moves before they happened. See the proof on <strong style='color:#fff;'>@williamanalytica84</strong> on YouTube. Now tracking crypto in real time." data-es="El sistema que predijo los movimientos antes de que sucedieran. Ve la prueba en <strong style='color:#fff;'>@williamanalytica84</strong> en YouTube. Ahora rastreando cripto en tiempo real.">The system that called the moves before they happened. See the proof on <strong style="color:#fff;">@williamanalytica84</strong> on YouTube. Now tracking crypto in real time.</p>
+        <a href="https://www.youtube.com/@williamanalytica84" target="_blank" class="hero-proof" data-en="📹 Proof of Concept — Watch on YouTube →" data-es="📹 Prueba de Concepto — Ver en YouTube →">📹 Proof of Concept — Watch on YouTube →</a>
     </section>
 
-    <!-- ===== NEW HERO LAYOUT: CRAYON TAGLINE + PHOTO + HEADLINE BOX + STATS + CRAYONS BAR + TWO DOORS + TRIAL ===== -->
     <section class="ix">
         <div class="ix-kid">
             <div class="ix-kid-sticks"><i class="nh-stick" style="background:#ff1744"></i><i class="nh-stick" style="background:#ff9100"></i><i class="nh-stick" style="background:#ffea00"></i><i class="nh-stick" style="background:#00e676"></i><i class="nh-stick" style="background:#00bfff"></i><i class="nh-stick" style="background:#651fff"></i><i class="nh-stick" style="background:#ff1493"></i></div>
@@ -399,23 +440,118 @@
             </div>
             <div class="nh-stats">
                 <div class="nh-stat"><div class="nh-num">1BB+</div><div class="nh-desc" data-en="Over 1 billion FX volume traded<small>2021–2024 · OANDA verified</small>" data-es="Más de 1,000 millones de volumen FX operado<small>2021–2024 · Verificado por OANDA</small>">Over 1 billion FX volume traded<small>2021–2024 · OANDA verified</small></div></div>
-                <div class="nh-stat"><div class="nh-num">45–80%</div><div class="nh-desc" data-en="Annual ROI<small>2014–2024 · varies by year</small>" data-es="ROI anual<small>2014–2024 · varía por año</small>">Annual ROI<small>2014–2024 · varies by year</small></div></div>
                 <div class="nh-stat"><div class="nh-num">84.1%</div><div class="nh-desc" data-en="Win rate, real money<small>1,808 trades (OANDA) · 2021–2025</small>" data-es="Tasa de acierto, dinero real<small>1,808 operaciones (OANDA) · 2021–2025</small>">Win rate, real money<small>1,808 trades (OANDA) · 2021–2025</small></div></div>
             </div>
         </div>
+    </section>
 
-        <div class="nh-crayons">
-            <strong data-en="Powered by Crayons" data-es="Impulsado por Crayons">Powered by Crayons</strong>
-            <div class="nh-sticks"><i class="nh-stick" style="background:#ff1744"></i><i class="nh-stick" style="background:#ff9100"></i><i class="nh-stick" style="background:#ffea00"></i><i class="nh-stick" style="background:#00e676"></i><i class="nh-stick" style="background:#00bfff"></i><i class="nh-stick" style="background:#651fff"></i><i class="nh-stick" style="background:#ff1493"></i></div>
-            <span class="nh-note" data-en="Many market signals in. Clearer decisions out." data-es="Muchas señales de mercado. Decisiones más claras.">Many market signals in. Clearer decisions out.</span>
+    <!-- 2 PROVEN FOUNDATION -->
+    <section class="sec" id="proven">
+        <div class="sec-head">
+            <div class="sec-kicker" data-en="The Proven Foundation" data-es="La Base Comprobada">The Proven Foundation</div>
+            <h2 data-en="Real record. Verified by OANDA." data-es="Historial real. Verificado por OANDA.">Real record. Verified by OANDA.</h2>
+            <p data-en="2021–2024 on OANDA statements. Real money, thousands of orders, one method." data-es="2021–2024 en estados de cuenta de OANDA. Dinero real, miles de órdenes, un solo método.">2021–2024 on OANDA statements. Real money, thousands of orders, one method.</p>
         </div>
+        <div class="proof-grid">
+            <div class="pcard">
+                <div class="big">1BB+</div>
+                <div class="what" data-en="Over 1 billion FX volume traded<small>2021–2024 · OANDA verified</small>" data-es="Más de 1,000 millones de volumen FX operado<small>2021–2024 · Verificado por OANDA</small>">Over 1 billion FX volume traded<small>2021–2024 · OANDA verified</small></div>
+            </div>
+            <div class="pcard">
+                <div class="big">84.1%</div>
+                <div class="what" data-en="Win rate, real money<small>1,808 trades (OANDA) · 2021–2025</small>" data-es="Tasa de acierto, dinero real<small>1,808 operaciones (OANDA) · 2021–2025</small>">Win rate, real money<small>1,808 trades (OANDA) · 2021–2025</small></div>
+            </div>
+        </div>
+    </section>
 
-        <div class="doors">
+    <!-- 3 THEN VS NOW -->
+    <section class="sec" id="now">
+        <div class="sec-head">
+            <div class="sec-kicker" data-en="Then vs Now" data-es="Antes vs Ahora">Then vs Now</div>
+            <h2 data-en="The Nov 18 upgrade." data-es="La mejora del 18 de nov.">The Nov 18 upgrade.</h2>
+            <p data-en="Same method. Tighter risk rules. Here is what changed since Nov 18, 2026." data-es="El mismo método. Reglas de riesgo más estrictas. Esto es lo que cambió desde el 18 de nov de 2026.">Same method. Tighter risk rules. Here is what changed since Nov 18, 2026.</p>
+        </div>
+        <div class="chips">
+            <span class="chip" data-en="Optimization account" data-es="Cuenta de optimización">Optimization account</span>
+            <span class="chip" data-en="Small size" data-es="Tamaño pequeño">Small size</span>
+            <span class="chip" data-en="Until we scale" data-es="Hasta que escalemos">Until we scale</span>
+            <span class="chip cy" data-en="Real money (Hyperliquid)" data-es="Dinero real (Hyperliquid)">Real money (Hyperliquid)</span>
+            <span class="chip pk" id="trades-chip">—</span>
+        </div>
+        <div class="now-grid">
+            <div class="ncard">
+                <div class="big c1" data-k="winRate">—</div>
+                <div class="nm" data-en="Win rate" data-es="Tasa de acierto">Win rate</div>
+                <div class="def" data-en="The share of closed trades that made money." data-es="La parte de las operaciones cerradas que ganaron dinero.">The share of closed trades that made money.</div>
+            </div>
+            <div class="ncard">
+                <div class="big c2" data-k="profitFactor">—</div>
+                <div class="nm" data-en="Profit factor" data-es="Factor de beneficio">Profit factor</div>
+                <div class="def" data-en="For every 1 lost, this much was won. Above 1 means winners beat losers." data-es="Por cada 1 perdido, esto es lo que se ganó. Más de 1 significa que las ganancias superan a las pérdidas.">For every 1 lost, this much was won. Above 1 means winners beat losers.</div>
+            </div>
+            <div class="ncard">
+                <div class="big c3" data-k="deficitRecovery">—</div>
+                <div class="nm" data-en="Deficit recovery" data-es="Recuperación del déficit">Deficit recovery</div>
+                <div class="def" data-en="How much of the earlier dip was won back. Over 100% means fully back, and then some." data-es="Cuánto de la caída anterior se recuperó. Más de 100% significa recuperado por completo, y un poco más.">How much of the earlier dip was won back. Over 100% means fully back, and then some.</div>
+            </div>
+            <div class="ncard">
+                <div class="big c4" data-k="avgLossCut">—</div>
+                <div class="nm" data-en="Average loss cut" data-es="Pérdida promedio reducida">Average loss cut</div>
+                <div class="def" data-en="How much smaller the average losing trade is, compared with before Nov 18." data-es="Cuánto más pequeña es la pérdida promedio, comparada con antes del 18 de nov.">How much smaller the average losing trade is, compared with before Nov 18.</div>
+            </div>
+        </div>
+        <div class="now-foot">
+            <div id="asof-line">—</div>
+            <div data-en="Real money only. Demo trades are never blended in. Percentages only." data-es="Solo dinero real. Las operaciones demo nunca se mezclan. Solo porcentajes.">Real money only. Demo trades are never blended in. Percentages only.</div>
+        </div>
+    </section>
+
+    <!-- 4 HOW IT WORKS -->
+    <section class="sec" id="how">
+        <div class="sec-head">
+            <div class="sec-kicker" data-en="How It Works" data-es="Cómo Funciona">How It Works</div>
+            <h2 data-en="Many signals in. Clear view out." data-es="Muchas señales. Una vista clara.">Many signals in. Clear view out.</h2>
+        </div>
+        <div class="how-grid">
+            <div class="hcard">
+                <div class="stick" style="background:#ff1744"></div>
+                <h3 data-en="Markets read together" data-es="Mercados leídos en conjunto">Markets read together</h3>
+                <p data-en="Crayons look across markets, not at one chart alone." data-es="Crayons mira entre mercados, no un solo gráfico.">Crayons look across markets, not at one chart alone.</p>
+            </div>
+            <div class="hcard">
+                <div class="stick" style="background:#00e676"></div>
+                <h3 data-en="Clear targets" data-es="Objetivos claros">Clear targets</h3>
+                <p data-en="Targets across several timeframes, shown live on the dashboard." data-es="Objetivos en varios marcos de tiempo, en vivo en el panel.">Targets across several timeframes, shown live on the dashboard.</p>
+            </div>
+            <div class="hcard">
+                <div class="stick" style="background:#00bfff"></div>
+                <h3 data-en="Risk rules built in" data-es="Reglas de riesgo incluidas">Risk rules built in</h3>
+                <p data-en="Loss limits and scale-in sizing, so you know the plan before you act." data-es="Límites de pérdida y tamaño escalonado, para conocer el plan antes de actuar.">Loss limits and scale-in sizing, so you know the plan before you act.</p>
+            </div>
+        </div>
+        <div class="how-note" data-en="Many market signals in. Clearer decisions out." data-es="Muchas señales de mercado. Decisiones más claras.">Many market signals in. Clearer decisions out.</div>
+    </section>
+
+    <!-- ORIGIN STORY (back by request) -->
+    <section class="origin-section" id="origin">
+        <div class="origin-card">
+            <div class="origin-label" data-en="Origin Story" data-es="Historia de Origen">Origin Story</div>
+            <p class="origin-quote" data-en="They locked me out of the boardroom, so I <span class='highlight'>weaponized my Crayons Method edge</span> for retail. Use it all you want for free and let's turn crypto into an <span class='cyan'>ATM</span> while the AI and I finish the FX code — then we go take on <span class='highlight'>Wall Street</span>." data-es="Me cerraron las puertas de la sala de juntas, así que <span class='highlight'>armé mi ventaja del Método Crayons</span> para el retail. Úsalo todo lo que quieras gratis y convirtamos cripto en un <span class='cyan'>cajero</span> mientras la IA y yo terminamos el código FX — luego vamos a enfrentar a <span class='highlight'>Wall Street</span>.">They locked me out of the boardroom, so I <span class="highlight">weaponized my Crayons Method edge</span> for retail. Use it all you want for free and let's turn crypto into an <span class="cyan">ATM</span> while the AI and I finish the FX code — then we go take on <span class="highlight">Wall Street</span>.</p>
+        </div>
+    </section>
+
+    <!-- 5 TWO DOORS -->
+    <section class="sec" id="doors">
+        <div class="sec-head">
+            <div class="sec-kicker" data-en="Two Doors" data-es="Dos Puertas">Two Doors</div>
+            <h2 data-en="Pick your door." data-es="Elige tu puerta.">Pick your door.</h2>
+        </div>
+        <div class="doors-sec">
             <div class="door door-perk">
                 <h3 data-en="Trader Perk" data-es="Trader Perk">Trader Perk</h3>
                 <div class="door-tag" data-en="Free because you trade, through Hyperliquid." data-es="Gratis porque operas, a través de Hyperliquid.">Free because you trade, through Hyperliquid.</div>
-                <p data-en="Join Hyperliquid with the code ANALYTICA84 and trade. Active traders get the dashboard free." data-es="Únete a Hyperliquid con el código ANALYTICA84 y opera. Los traders activos reciben el panel gratis.">Join Hyperliquid with the code ANALYTICA84 and trade. Active traders get the dashboard free.</p>
-                <p class="door-small" data-en="Not available to US residents." data-es="No disponible para residentes de EE. UU.">Not available to US residents.</p>
+                <p data-en="Join Hyperliquid with the code ANALYTICA84 and trade. Active traders get the dashboard free, plus 4% off trading fees." data-es="Únete a Hyperliquid con el código ANALYTICA84 y opera. Los traders activos reciben el panel gratis, más 4% de descuento en comisiones.">Join Hyperliquid with the code ANALYTICA84 and trade. Active traders get the dashboard free, plus 4% off trading fees.</p>
+                <p class="door-small" data-en="Then email your wallet address and the email you will use on Whop to <strong style='color:#00ffff;'>william@analytica84.com</strong>. Not available to US residents." data-es="Luego envía por correo tu dirección de wallet y el correo que usarás en Whop a <strong style='color:#00ffff;'>william@analytica84.com</strong>. No disponible para residentes de EE. UU.">Then email your wallet address and the email you will use on Whop to <strong style="color:#00ffff;">william@analytica84.com</strong>. Not available to US residents.</p>
                 <a href="https://app.hyperliquid.xyz/join/ANALYTICA84" target="_blank" class="ix-btn" data-en="Join on Hyperliquid →" data-es="Unirme en Hyperliquid →">Join on Hyperliquid →</a>
             </div>
             <div class="door door-paid">
@@ -428,7 +564,6 @@
                 </div>
             </div>
             <div class="doors-note" data-en="Both doors open the same dashboard." data-es="Ambas puertas abren el mismo panel.">Both doors open the same dashboard.</div>
-
             <div class="trial">
                 <h3 data-en="<span style='color:#ff1744'>Try</span> <span style='color:#ff9100'>it</span> <span style='color:#ffea00'>free</span> <span style='color:#00e676'>for</span> <span style='color:#00bfff'>30</span> <span style='color:#b388ff'>days</span>" data-es="<span style='color:#ff1744'>Pruébalo</span> <span style='color:#ff9100'>gratis</span> <span style='color:#ffea00'>por</span> <span style='color:#00e676'>30</span> <span style='color:#00bfff'>días</span>"><span style="color:#ff1744">Try</span> <span style="color:#ff9100">it</span> <span style="color:#ffea00">free</span> <span style="color:#00e676">for</span> <span style="color:#00bfff">30</span> <span style="color:#b388ff">days</span></h3>
                 <p data-en="Then $83.25 per month. Card required. Cancel anytime." data-es="Luego $83.25 al mes. Se requiere tarjeta. Cancela cuando quieras.">Then $83.25 per month. Card required. Cancel anytime.</p>
@@ -437,69 +572,63 @@
         </div>
     </section>
 
-    <section class="origin-section">
-        <div class="origin-card">
-            <div class="origin-label" data-en="Origin Story" data-es="Historia de Origen">Origin Story</div>
-            <p class="origin-quote" data-en="They locked me out of the boardroom, so I <span class='highlight'>weaponized my Crayons Method edge</span> for retail. Use it all you want for free and let's turn crypto into an <span class='cyan'>ATM</span> while the AI and I finish the FX code — then we go take on <span class='highlight'>Wall Street</span>." data-es="Me cerraron las puertas de la sala de juntas, así que <span class='highlight'>armé mi ventaja del Método Crayons</span> para el retail. Úsalo todo lo que quieras gratis y convirtamos cripto en un <span class='cyan'>cajero</span> mientras la IA y yo terminamos el código FX — luego vamos a enfrentar a <span class='highlight'>Wall Street</span>.">
-                They locked me out of the boardroom, so I <span class="highlight">weaponized my Crayons Method edge</span> for retail. Use it all you want for free and let's turn crypto into an <span class="cyan">ATM</span> while the AI and I finish the FX code — then we go take on <span class="highlight">Wall Street</span>.
-            </p>
+    <!-- 6 INVESTORS -->
+    <section class="sec" id="investors">
+        <div class="inv">
+            <h2 data-en="Investors" data-es="Inversionistas">Investors</h2>
+            <p data-en="The full verified record and the Nov 18 upgrade, in one deck. Private, sent on request." data-es="El historial verificado completo y la mejora del 18 de nov, en una presentación. Privada, enviada a pedido.">The full verified record and the Nov 18 upgrade, in one deck. Private, sent on request.</p>
+            <a href="mailto:william@analytica84.com?subject=Request%20the%20Analytica84%20deck" class="ix-btn" data-en="Request the deck →" data-es="Solicitar la presentación →">Request the deck →</a>
         </div>
     </section>
 
-    <section class="form-section">
-        <div class="form-card">
-            <img src="a84-bolt-logo.jpg" alt="Analytica84" class="card-logo">
-
-            <div class="discount-row">
-                <span class="discount">4%</span>
-                <span class="discount-off">OFF</span>
-            </div>
-            <div class="discount-label" data-en="Trading Fee Discount with Analytica84" data-es="Descuento en Comisiones con Analytica84">Trading Fee Discount with Analytica84</div>
-
-            <ul class="benefits">
-                <li data-en="Live Analytica84 Market Intelligence" data-es="Inteligencia de Mercado Analytica84 en Vivo">Live Analytica84 Market Intelligence</li>
-                <li data-en="Multi-Timeframe Market Structure Analysis" data-es="Análisis de Estructura de Mercado Multi-Marco">Multi-Timeframe Market Structure Analysis</li>
-                <li data-en="Global Market Access Through Hyperliquid" data-es="Acceso Global a Mercados a Través de Hyperliquid">Global Market Access Through Hyperliquid</li>
-                <li data-en="Community Updates & Platform Improvements" data-es="Actualizaciones de la Comunidad y Mejoras de Plataforma">Community Updates & Platform Improvements</li>
-            </ul>
-
-            <a href="https://app.hyperliquid.xyz/join/ANALYTICA84" target="_blank" class="submit-btn" data-en="Sign Up on Hyperliquid →" data-es="Regístrate en Hyperliquid →">Sign Up on Hyperliquid →</a>
-
-            <p class="form-note" data-en="Join with the <span class='highlight'>Analytica84 referral link</span> and trade. Then email your wallet address and the email you will use on Whop to <span class='highlight'>william@analytica84.com</span>. Active traders get free access. Not available to US residents." data-es="Únete con el <span class='highlight'>link de referido de Analytica84</span> y opera. Luego envía por correo tu dirección de wallet y el correo que usarás en Whop a <span class='highlight'>william@analytica84.com</span>. Los traders activos reciben acceso gratis. No disponible para residentes de EE. UU.">
-                Join with the <span class="highlight">Analytica84 referral link</span> and trade. Then email your wallet address and the email you will use on Whop to <span class="highlight">william@analytica84.com</span>. Active traders get free access. Not available to US residents.
-            </p>
-        </div>
-    </section>
-
-    <section class="movement-section">
-        <h2 data-en="Not a Product. A Project." data-es="No es un Producto. Es un Proyecto.">Not a Product. A Project.</h2>
-        <p data-en="Join free as a <span class='highlight'>Hyperliquid trader</span>, or pay for access." data-es="Únete gratis como <span class='highlight'>trader de Hyperliquid</span>, o paga por el acceso.">Join free as a <span class="highlight">Hyperliquid trader</span>, or pay for access.</p>
-        <p data-en="Free for active Hyperliquid traders. Shape what comes next. Be first when we open new doors." data-es="Gratis para traders activos de Hyperliquid. Da forma a lo que viene. Sé el primero cuando abramos nuevas puertas.">Free for active Hyperliquid traders. Shape what comes next. Be first when we open new doors.</p>
-        <p data-en="We're building this live. <span class='highlight'>You're part of it.</span>" data-es="Estamos construyendo esto en vivo. <span class='highlight'>Tú eres parte de esto.</span>">We're building this live. <span class="highlight">You're part of it.</span></p>
-    </section>
-
+    <!-- 7 FOOTER -->
     <footer>
-        <p>© 2026 Analytica84 · <span data-en="Powered by" data-es="Impulsado por">Powered by</span> <a href="https://www.tiktok.com/@analytica84" target="_blank">Forex Crayons Engine</a></p>
-        <p style="margin-top:8px;"><span data-en="4 years of proof on TikTok ·" data-es="4 años de pruebas en TikTok ·">4 years of proof on TikTok ·</span> <a href="https://www.tiktok.com/@analytica84" target="_blank">@analytica84</a></p>
+        <p class="risk" data-en="Trading involves risk. Past results do not guarantee future results. Figures since Nov 18, 2026 come from a small-size optimization account, until we scale. Percentages only." data-es="Operar implica riesgo. Los resultados pasados no garantizan resultados futuros. Las cifras desde el 18 de nov de 2026 provienen de una cuenta de optimización de tamaño pequeño, hasta que escalemos. Solo porcentajes.">Trading involves risk. Past results do not guarantee future results. Figures since Nov 18, 2026 come from a small-size optimization account, until we scale. Percentages only.</p>
+        <p>© 2026 Analytica84 · <span data-en="Powered by" data-es="Impulsado por">Powered by</span> <a href="https://www.youtube.com/@williamanalytica84" target="_blank">Forex Crayons Engine</a></p>
+        <p style="margin-top:8px;"><span data-en="Proof on YouTube ·" data-es="Pruebas en YouTube ·">Proof on YouTube ·</span> <a href="https://www.youtube.com/@williamanalytica84" target="_blank">@williamanalytica84</a></p>
         <div class="referral-section">
             <a href="https://app.hyperliquid.xyz/join/ANALYTICA84" target="_blank" data-en="Hyperliquid Referral: ANALYTICA84" data-es="Referido Hyperliquid: ANALYTICA84">Hyperliquid Referral: ANALYTICA84</a>
         </div>
     </footer>
 
+    <script src="a84-numbers.js"></script>
     <script>
+        var LANG = 'en';
+        function fillNumbers() {
+            var N = window.A84_NUMBERS || {};
+            document.querySelectorAll('[data-k]').forEach(function (el) {
+                var v = N[el.getAttribute('data-k')];
+                el.textContent = (v === undefined || v === null || v === '') ? '—' : v;
+            });
+            var chip = document.getElementById('trades-chip');
+            var line = document.getElementById('asof-line');
+            if (N.tradesSince) {
+                var thru = LANG === 'es' ? (N.tradesThrough_es || '') : (N.tradesThrough_en || '');
+                chip.textContent = LANG === 'es'
+                    ? N.tradesSince + ' operaciones desde el 18 nov'
+                    : N.tradesSince + ' trades since Nov 18';
+                if (thru) chip.textContent += LANG === 'es' ? ' (hasta ' + thru + ')' : ' (through ' + thru + ')';
+            } else { chip.textContent = '—'; }
+            var asOf = LANG === 'es' ? N.asOf_es : N.asOf_en;
+            if (asOf) {
+                line.textContent = LANG === 'es' ? 'Porcentajes al ' + asOf : 'Percentages as of ' + asOf;
+            } else { line.textContent = '—'; }
+        }
         function setLang(lang) {
+            LANG = lang;
             document.documentElement.lang = lang;
             document.getElementById('btn-en').classList.toggle('active', lang === 'en');
             document.getElementById('btn-es').classList.toggle('active', lang === 'es');
-            document.querySelectorAll('[data-en][data-es]').forEach(el => {
-                const html = el.getAttribute('data-' + lang);
+            document.querySelectorAll('[data-en][data-es]').forEach(function (el) {
+                var html = el.getAttribute('data-' + lang);
                 if (html) el.innerHTML = html;
             });
-            localStorage.setItem('a84-lang', lang);
+            try { localStorage.setItem('a84-lang', lang); } catch (e) {}
+            fillNumbers();
         }
-        const savedLang = localStorage.getItem('a84-lang') || 'en';
-        if (savedLang !== 'en') setLang(savedLang);
+        var savedLang = 'en';
+        try { savedLang = localStorage.getItem('a84-lang') || 'en'; } catch (e) {}
+        if (savedLang === 'es') { setLang('es'); } else { fillNumbers(); }
     </script>
-
 </body>
 </html>
