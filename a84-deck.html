@@ -1,15 +1,1768 @@
-/* Analytica84 numbers file. Monthly update = replace this one small file.
-   Percentages come from the combined Nov 18-27 deck, copied exactly.
-   Trade count: closed trades since Nov 18 (counted from the Hyperliquid history).
-   No dollar amounts here. */
-window.A84_NUMBERS = {
-  asOf_en: "Nov 27, 2026",
-  asOf_es: "27 nov 2026",
-  tradesSince: 50,
-  tradesThrough_en: "Dec 6",
-  tradesThrough_es: "6 dic",
-  winRate: "76.67%",
-  profitFactor: "6.28",
-  deficitRecovery: "112.7%",
-  avgLossCut: "64.5%"
-};
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Analytica84 — Combined Presentation Deck (Nov 18–27, 2026)</title>
+    <style>
+        /* =========================================================================
+           1. DESIGN TOKENS & 7-CRAYON SPECTRUM
+           Pure #000000 canvas, high contrast, low sensory overload, generous spacing
+           ========================================================================= */
+        :root {
+            --bg-void: #000000;
+            --bg-surface: #0b0b0c;
+            --bg-card: #121215;
+            --bg-pill: #16161a;
+            --border-subtle: #26262d;
+            --border-strong: #3b3b46;
+
+            --text-primary: #ffffff;
+            --text-secondary: #d4d4d8;
+            --text-muted: #9ca3af;
+
+            /* 7-Crayon Spectrum */
+            --crayon-red: #FF3B30;
+            --crayon-orange: #FF9500;
+            --crayon-yellow: #FFCC00;
+            --crayon-green: #28CD41;
+            --crayon-cyan: #00C7BE;
+            --crayon-purple: #AF52DE;
+            --crayon-pink: #FF2D55;
+
+            /* Visual confirmation states mentioned in Slide 05 */
+            --state-green: #28CD41;
+            --state-gold: #FFCC00;
+            --state-blue: #3B82F6;
+
+            --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-display: "Space Grotesk", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+            --radius-xl: 18px;
+            --radius-lg: 14px;
+            --radius-md: 9px;
+            --radius-pill: 999px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-void);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.5;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background-color: rgba(0, 199, 190, 0.25);
+            color: var(--text-primary);
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .font-display {
+            font-family: var(--font-display);
+        }
+
+        /* 7-Crayon Color Classes */
+        .c-red { color: var(--crayon-red); }
+        .c-orange { color: var(--crayon-orange); }
+        .c-yellow { color: var(--crayon-yellow); }
+        .c-green { color: var(--crayon-green); }
+        .c-cyan { color: var(--crayon-cyan); }
+        .c-purple { color: var(--crayon-purple); }
+        .c-pink { color: var(--crayon-pink); }
+        .c-blue { color: var(--state-blue); }
+
+        .bg-c-red { background-color: var(--crayon-red); }
+        .bg-c-orange { background-color: var(--crayon-orange); }
+        .bg-c-yellow { background-color: var(--crayon-yellow); }
+        .bg-c-green { background-color: var(--crayon-green); }
+        .bg-c-cyan { background-color: var(--crayon-cyan); }
+        .bg-c-purple { background-color: var(--crayon-purple); }
+        .bg-c-pink { background-color: var(--crayon-pink); }
+        .bg-c-blue { background-color: var(--state-blue); }
+
+        /* =========================================================================
+           2. TOP BRAND HEADER & 7-CRAYON PROGRESS STRIP
+           ========================================================================= */
+        .app-shell {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bg-void);
+        }
+
+        .top-header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background-color: rgba(0, 0, 0, 0.95);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 12px 24px 0 24px;
+        }
+
+        .top-header-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding-bottom: 12px;
+        }
+
+        .brand-lockup {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .brand-logo-svg {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            display: block;
+        }
+
+        .brand-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            min-width: 0;
+        }
+
+        .brand-title-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .brand-wordmark {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 17px;
+            letter-spacing: 0.08em;
+            color: var(--text-primary);
+        }
+
+        .brand-stack-84 {
+            display: inline-flex;
+            flex-direction: column;
+            font-size: 10px;
+            font-weight: 700;
+            line-height: 0.95;
+            color: var(--text-secondary);
+            border-left: 1px solid var(--border-strong);
+            padding-left: 6px;
+        }
+
+        .brand-stack-84 span:last-child {
+            padding-left: 4px;
+        }
+
+        .brand-domain {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--crayon-cyan);
+            letter-spacing: 0.02em;
+        }
+
+        .brand-window-badge {
+            background-color: var(--bg-pill);
+            border: 1px solid var(--border-strong);
+            color: var(--crayon-yellow);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            padding: 4px 10px;
+            border-radius: var(--radius-md);
+        }
+
+        .brand-tagline {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn {
+            appearance: none;
+            border: 1px solid var(--border-strong);
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            padding: 9px 15px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease, transform 0.12s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn:hover:not(:disabled) {
+            background-color: var(--bg-card);
+            border-color: var(--crayon-cyan);
+        }
+
+        .btn:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        .btn:disabled {
+            opacity: 0.28;
+            cursor: not-allowed;
+        }
+
+        .btn-present-active {
+            background-color: var(--crayon-cyan);
+            color: #000000;
+            border-color: var(--crayon-cyan);
+            font-weight: 800;
+        }
+
+        .crayon-progress-bar {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            height: 4px;
+            padding-bottom: 10px;
+            box-sizing: content-box;
+        }
+
+        .crayon-progress-seg {
+            height: 4px;
+            border-radius: var(--radius-pill);
+            opacity: 0.2;
+            transition: opacity 0.25s ease;
+        }
+
+        /* =========================================================================
+           3. MAIN STAGE & LOW-SENSORY-OVERLOAD MODULAR SLIDE LAYOUT
+           ========================================================================= */
+        .stage-main {
+            flex: 1;
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 32px 24px 36px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 28px;
+        }
+
+        .slide-view {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            animation: slideFade 0.28s ease-out;
+        }
+
+        @keyframes slideFade {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Slide Header + Crayon Dashes */
+        .slide-header-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .slide-title-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .crayon-dashes {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            height: 12px;
+        }
+
+        .crayon-dash {
+            width: 17px;
+            height: 4px;
+            border-radius: var(--radius-pill);
+            transform: rotate(-25deg);
+            display: inline-block;
+        }
+
+        .slide-title {
+            margin: 0;
+            font-family: var(--font-display);
+            font-size: clamp(26px, 3.6vw, 40px);
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            text-transform: uppercase;
+            line-height: 1.08;
+        }
+
+        .slide-meta-right {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .slide-subtitle-tag {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+
+        .slide-counter-badge {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            padding: 5px 11px;
+            border-radius: var(--radius-md);
+        }
+
+        /* Showcase Boxes & Grid Systems */
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .grid-split-12 {
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .span-5 { grid-column: span 5; }
+        .span-7 { grid-column: span 7; }
+        .span-6 { grid-column: span 6; }
+        .span-12 { grid-column: span 12; }
+
+        .showcase-box {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            transition: border-color 0.16s ease, transform 0.16s ease;
+        }
+
+        .showcase-box:hover {
+            border-color: var(--border-strong);
+            transform: translateY(-2px);
+        }
+
+        .box-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .box-label {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .box-pill {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            padding: 3px 9px;
+            border-radius: 6px;
+            border: 1px solid var(--border-subtle);
+            white-space: nowrap;
+        }
+
+        .box-metric {
+            font-family: var(--font-display);
+            font-size: clamp(28px, 3.2vw, 40px);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.05;
+            color: var(--text-primary);
+        }
+
+        .box-sub {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        /* Callout Cards */
+        .callout-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .callout-row {
+            position: relative;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 14px 16px 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            overflow: hidden;
+        }
+
+        .callout-strip {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+        }
+
+        .callout-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .callout-sign {
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 800;
+            border: 1px solid var(--border-strong);
+            flex-shrink: 0;
+        }
+
+        .callout-title {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+
+        .callout-val {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* Clean Data-First Bullet List */
+        .clean-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .clean-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.45;
+        }
+
+        .clean-bullet {
+            font-weight: 800;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        /* Visual Media Anchor Cards (logo.png, hero.png, fractal.png, dashboard.png) */
+        .media-anchor-box {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 190px;
+        }
+
+        .media-img {
+            display: block;
+            max-width: 100%;
+            width: auto;
+            height: auto;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-void);
+        }
+
+        .media-img.is-logo { max-height: 170px; }
+        .media-img.is-hero { max-height: 220px; }
+        .media-img.is-fractal { max-height: 200px; }
+        .media-img.is-dashboard { max-height: 220px; }
+
+        .media-caption {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .media-fallback-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-card);
+            border: 1px dashed var(--border-strong);
+            color: var(--text-secondary);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        /* Proportional Benchmark Bars */
+        .bar-group {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .bar-row {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .bar-labels {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .bar-name {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+
+        .bar-num {
+            font-family: var(--font-display);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .bar-track {
+            width: 100%;
+            height: 11px;
+            background-color: var(--bg-void);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-pill);
+            padding: 2px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: var(--radius-pill);
+            transition: width 0.4s ease;
+        }
+
+        /* Compact Comparison Table (Slide 07) */
+        .data-table-wrap {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            overflow-x: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 13px 16px;
+            border-bottom: 1px solid var(--border-subtle);
+            font-size: 13px;
+        }
+
+        .data-table th {
+            background-color: var(--bg-card);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--crayon-yellow);
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table td:first-child {
+            font-weight: 700;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.05em;
+        }
+
+        /* Hero Title Slide Centerpiece */
+        .hero-banner {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 28px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 14px;
+        }
+
+        .hero-quote {
+            font-family: var(--font-display);
+            font-size: clamp(18px, 2.4vw, 26px);
+            font-weight: 700;
+            color: var(--crayon-yellow);
+            letter-spacing: 0.01em;
+        }
+
+        .disclaimer-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-left: 4px solid var(--crayon-cyan);
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* =========================================================================
+           4. BOTTOM NAVIGATION BAR & SLIDE JUMP PILLS
+           ========================================================================= */
+        .bottom-nav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .slide-pills {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            flex: 1;
+        }
+
+        .jump-pill {
+            appearance: none;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            font-family: var(--font-sans);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 7px 11px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .jump-pill:hover {
+            color: var(--text-primary);
+            border-color: var(--border-strong);
+        }
+
+        .jump-pill.is-active {
+            color: var(--text-primary);
+            background-color: var(--bg-card);
+        }
+
+        /* =========================================================================
+           5. PRESENT MODE & RESPONSIVE RULES
+           ========================================================================= */
+        body.is-presenting .chrome-only {
+            display: none !important;
+        }
+
+        body.is-presenting .stage-main {
+            padding-top: 24px;
+            padding-bottom: 24px;
+        }
+
+        @media (max-width: 1024px) {
+            .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .grid-3 { grid-template-columns: 1fr; }
+            .span-5, .span-7, .span-6 { grid-column: span 12; }
+        }
+
+        @media (max-width: 720px) {
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 640px) {
+            .top-header { padding: 12px 14px 0 14px; }
+            .stage-main { padding: 20px 14px 28px 14px; gap: 20px; }
+            .grid-4 { grid-template-columns: 1fr; gap: 14px; }
+            .bottom-nav .btn { flex: 1; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app" class="app-shell">
+        <!-- TOP BRAND HEADER -->
+        <header id="topHeader" class="top-header">
+            <div class="top-header-inner">
+                <div class="brand-lockup">
+                    <!-- Inline A4 Monogram SVG -->
+                    <svg class="brand-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Analytica84 A4 Emblem">
+                        <defs>
+                            <linearGradient id="a84Cyan" x1="6" y1="8" x2="34" y2="54" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#00F0FF" />
+                                <stop offset="100%" stop-color="#0088FF" />
+                            </linearGradient>
+                            <linearGradient id="a84Magenta" x1="20" y1="10" x2="45" y2="50" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FF00D6" />
+                                <stop offset="100%" stop-color="#9D4EDD" />
+                            </linearGradient>
+                            <linearGradient id="a84Four" x1="36" y1="10" x2="58" y2="54" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#00F0FF" />
+                                <stop offset="100%" stop-color="#FF2A9D" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M7 53L21 10L28 31L15 53H7Z" fill="url(#a84Cyan)" />
+                        <path d="M16 49L39 11L43 17L24 49H16Z" fill="url(#a84Magenta)" />
+                        <path d="M43 10L30 37H45V53H52V37H58V31H52V10H43ZM45 31H38L45 18V31Z" fill="url(#a84Four)" />
+                    </svg>
+
+                    <div class="brand-meta">
+                        <div class="brand-title-row">
+                            <span class="brand-wordmark">ANALYTICA</span>
+                            <span class="brand-stack-84 tabular-nums" aria-label="84">
+                                <span>8</span>
+                                <span>4</span>
+                            </span>
+                            <span class="brand-domain">analytica84.com</span>
+                            <span class="brand-window-badge tabular-nums">NOV 18–27, 2026</span>
+                        </div>
+                        <div class="brand-tagline" aria-label="Powered by Crayons: Trading so easy a kid can do it">
+                            <span class="c-red">POWERED</span>
+                            <span class="c-orange">BY</span>
+                            <span class="c-yellow">CRAYONS:</span>
+                            <span class="c-green">TRADING</span>
+                            <span class="c-cyan">SO</span>
+                            <span class="c-purple">EASY</span>
+                            <span class="c-pink">A KID CAN DO IT</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="header-actions chrome-only">
+                    <button type="button" id="presentToggleBtn" class="btn">PRESENT MODE</button>
+                </div>
+            </div>
+
+            <!-- 7-Crayon Progress Strip -->
+            <div id="crayonProgressBar" class="crayon-progress-bar" aria-hidden="true">
+                <span class="crayon-progress-seg bg-c-red" data-seg="0"></span>
+                <span class="crayon-progress-seg bg-c-orange" data-seg="1"></span>
+                <span class="crayon-progress-seg bg-c-yellow" data-seg="2"></span>
+                <span class="crayon-progress-seg bg-c-green" data-seg="3"></span>
+                <span class="crayon-progress-seg bg-c-cyan" data-seg="4"></span>
+                <span class="crayon-progress-seg bg-c-purple" data-seg="5"></span>
+                <span class="crayon-progress-seg bg-c-pink" data-seg="6"></span>
+            </div>
+        </header>
+
+        <!-- MAIN SLIDE STAGE -->
+        <main id="stageMain" class="stage-main">
+            <section id="slideStage" class="slide-view" aria-live="polite"></section>
+
+            <!-- BOTTOM NAVIGATION -->
+            <nav id="bottomNav" class="bottom-nav chrome-only" aria-label="Presentation Navigation">
+                <button type="button" id="prevSlideBtn" class="btn">← PREV</button>
+                <div id="slideJumpPills" class="slide-pills"></div>
+                <button type="button" id="nextSlideBtn" class="btn">NEXT →</button>
+            </nav>
+        </main>
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            /* =====================================================================
+               1. 7-CRAYON PALETTE & SPECTRUM CONSTANTS
+               ===================================================================== */
+            var CRAYONS = {
+                red:    { hex: "#FF3B30", css: "c-red",    bg: "bg-c-red",    tint: "rgba(255, 59, 48, 0.14)",   border: "rgba(255, 59, 48, 0.48)" },
+                orange: { hex: "#FF9500", css: "c-orange", bg: "bg-c-orange", tint: "rgba(255, 149, 0, 0.14)",   border: "rgba(255, 149, 0, 0.48)" },
+                yellow: { hex: "#FFCC00", css: "c-yellow", bg: "bg-c-yellow", tint: "rgba(255, 204, 0, 0.14)",   border: "rgba(255, 204, 0, 0.48)" },
+                green:  { hex: "#28CD41", css: "c-green",  bg: "bg-c-green",  tint: "rgba(40, 205, 65, 0.14)",   border: "rgba(40, 205, 65, 0.48)" },
+                cyan:   { hex: "#00C7BE", css: "c-cyan",   bg: "bg-c-cyan",   tint: "rgba(0, 199, 190, 0.14)",   border: "rgba(0, 199, 190, 0.48)" },
+                purple: { hex: "#AF52DE", css: "c-purple", bg: "bg-c-purple", tint: "rgba(175, 82, 222, 0.14)",  border: "rgba(175, 82, 222, 0.48)" },
+                pink:   { hex: "#FF2D55", css: "c-pink",   bg: "bg-c-pink",   tint: "rgba(255, 45, 85, 0.14)",   border: "rgba(255, 45, 85, 0.48)" },
+                blue:   { hex: "#3B82F6", css: "c-blue",   bg: "bg-c-blue",   tint: "rgba(59, 130, 246, 0.14)",  border: "rgba(59, 130, 246, 0.48)" }
+            };
+
+            function getCrayon(name) {
+                if (name && Object.prototype.hasOwnProperty.call(CRAYONS, name)) {
+                    return CRAYONS[name];
+                }
+                return CRAYONS.cyan;
+            }
+
+            /* =====================================================================
+               2. COMPLETE 11-SLIDE DECK DEFINITION
+               Merges Qwen-Combined-Pitch-Deck.html structure & media anchors
+               with Nov 18–27, 2026 metrics from Qwen_markdown_20261127_zztehmxp7_2.md
+               ===================================================================== */
+            var SLIDES = [
+                /* SLIDE 0 (TITLE / HERO) */
+                {
+                    type: "hero",
+                    pill: "HERO",
+                    title: "ANALYTICA84 · STRUCTURAL INTELLIGENCE",
+                    subtitle: "RISK EVOLUTION · AI ENGINEERING · TRADER CALL",
+                    headerColor: "yellow",
+                    image: {
+                        src: "logo.png",
+                        alt: "Analytica84 Logo",
+                        variant: "is-logo",
+                        caption: "logo.png · analytica84.com · Founder: William Martinez"
+                    },
+                    quote: "\"Finds the opportunities. You make the call...\"",
+                    kpis: [
+                        { label: "POST WIN RATE", value: "76.67%", badge: "▲ +11.59 PP", color: "green" },
+                        { label: "PROFIT FACTOR", value: "6.28", badge: "▲ VS 0.74 PRE", color: "cyan" },
+                        { label: "DEFICIT RECOVERY", value: "112.7%", badge: "▲ >100% CLEARED", color: "yellow" },
+                        { label: "MAX WIN STREAK", value: "23 TRADES", badge: "✓ NOV 25–27", color: "pink" }
+                    ],
+                    callouts: [
+                        { sign: "✓", label: "FOUNDER", val: "WILLIAM MARTINEZ", color: "cyan" },
+                        { sign: "▲", label: "2021–2024 SCALE", val: "1BB+ OANDA", color: "green" },
+                        { sign: "✓", label: "EXECUTION CALL", val: "TRADER IN LOOP", color: "purple" }
+                    ]
+                },
+
+                /* SLIDE 1 (01 • PROVEN FOUNDATION) */
+                {
+                    type: "foundation",
+                    pill: "01 · FOUNDATION",
+                    title: "01 · PROVEN FOUNDATION",
+                    subtitle: "1BB+ OANDA-VERIFIED SCALE (2021–2024)",
+                    headerColor: "red",
+                    image: {
+                        src: "hero.png",
+                        alt: "Analytica84 Proven Foundation — OANDA Verified",
+                        variant: "is-hero",
+                        caption: "hero.png · 2021–2024 OANDA-Verified Throughput"
+                    },
+                    kpis: [
+                        { label: "HISTORICAL SCALE", value: "1BB+", badge: "✓ 2021–2024 OANDA", color: "green" },
+                        { label: "OANDA WIN RATE", value: "84.1%", badge: "✓ 1,808 TRADES", color: "cyan" },
+                        { label: "2026 FOCUS", value: "RISK + PAYOFF", badge: "▲ TIGHTER LOSSES", color: "yellow" },
+                        { label: "EXECUTION MODEL", value: "DASHBOARD", badge: "✓ NOT A SIGNAL BOT", color: "pink" }
+                    ],
+                    callouts: [
+                        { sign: "✓", label: "LIVE THROUGHPUT", val: "1BB+ (2021–24)", color: "green" },
+                        { sign: "✓", label: "VERIFIED SAMPLE", val: "1,808 TRADES", color: "cyan" },
+                        { sign: "▲", label: "2026 UPGRADE", val: "+71.6% AVG WIN", color: "yellow" }
+                    ],
+                    points: [
+                        "Proven multi-year foundation before 2026 risk refinements.",
+                        "2026 upgrade targets downside containment and payoff asymmetry.",
+                        "Intermarket dashboard surfaces structure; trader makes final call."
+                    ]
+                },
+
+                /* SLIDE 2 (02 • STRUCTURAL REALITY) */
+                {
+                    type: "split-compare",
+                    pill: "02 · REALITY",
+                    title: "02 · STRUCTURAL REALITY",
+                    subtitle: "RAW WIN RATE VS. STRUCTURAL RISK CONTROL",
+                    headerColor: "orange",
+                    leftHeading: "LAGGING & TAIL RISK TRAPS",
+                    leftColor: "red",
+                    leftPoints: [
+                        "Lagging indicators (RSI, MACD, Bollinger) trail price shifts.",
+                        "Static stops at entry ignore nested timeframe structure.",
+                        "Oversized or slow losses erode high win-rate systems."
+                    ],
+                    rightHeading: "ANALYTICA84 RISK ARCHITECTURE",
+                    rightColor: "green",
+                    rightPoints: [
+                        "Forward structural reads across stacked timeframes.",
+                        "Tighter invalidation & disciplined loss containment (-64.5%).",
+                        "Human-in-the-loop control over final order execution."
+                    ],
+                    kpis: [
+                        { label: "AVG LOSS CUT", value: "-64.5%", badge: "✓ POST NOV 18", color: "green" },
+                        { label: "HOLD TIME CUT", value: "-47.3%", badge: "✓ 7.25H → 3.82H", color: "cyan" },
+                        { label: "PAYOFF SHIFT", value: "1.91", badge: "▲ VS 0.39 PRE", color: "yellow" },
+                        { label: "MAX LOSS STREAK", value: "4 TRADES", badge: "✓ AUG VOLATILITY", color: "red" }
+                    ]
+                },
+
+                /* SLIDE 3 (03 • ANALYTICAL ENGINE) */
+                {
+                    type: "engine",
+                    pill: "03 · ENGINE",
+                    title: "03 · ANALYTICAL ENGINE",
+                    subtitle: "MULTI-TIMEFRAME FRACTAL & CASCADE STRUCTURE",
+                    headerColor: "yellow",
+                    image: {
+                        src: "fractal.png",
+                        alt: "Multi-Timeframe Fractal Market Mechanics",
+                        variant: "is-fractal",
+                        caption: "fractal.png · Monthly / Weekly / Daily / 4H / 1H / 15M / Intraday"
+                    },
+                    pillars: [
+                        {
+                            title: "TOP-DOWN PROPAGATION",
+                            color: "cyan",
+                            metric: "MACRO → MICRO",
+                            points: [
+                                "Higher timeframes set directional bias & structural boundaries.",
+                                "Governs lower-timeframe execution zones."
+                            ]
+                        },
+                        {
+                            title: "BOTTOM-UP FEEDBACK",
+                            color: "green",
+                            metric: "EARLY SHIFT",
+                            points: [
+                                "Micro-scale transitions flag momentum shifts early.",
+                                "Spotted ahead of higher-timeframe confirmation."
+                            ]
+                        },
+                        {
+                            title: "CRAYON VISUALS",
+                            color: "pink",
+                            metric: "HIGH SIGNAL",
+                            points: [
+                                "Color-coded structural levels & intermarket targets.",
+                                "\"Finds the opportunities. You make the call...\""
+                            ]
+                        }
+                    ]
+                },
+
+                /* SLIDE 4 (04 • ENGINEERING MILESTONE) */
+                {
+                    type: "milestone",
+                    pill: "04 · BUILD ~80%",
+                    title: "04 · ENGINEERING MILESTONE",
+                    subtitle: "~80% BUILT INTERNALLY · RISK-FIRST VALIDATION",
+                    headerColor: "green",
+                    image: {
+                        src: "dashboard.png",
+                        alt: "Live Analytica84 Multi-Timeframe Dashboard",
+                        variant: "is-dashboard",
+                        caption: "dashboard.png · Live Multi-Timeframe Risk & Target View"
+                    },
+                    kpis: [
+                        { label: "SYSTEM BUILD", value: "~80%", badge: "✓ CORE COMPLETE", color: "green" },
+                        { label: "TIMEFRAMES", value: "4H–1M", badge: "✓ LIVE TARGETS", color: "cyan" },
+                        { label: "FEE DRAG POST", value: "0.0237%", badge: "✓ -19.9% VS PRE", color: "yellow" },
+                        { label: "7D & 14D SHARE", value: "100%", badge: "▲ POST-ADJ FLOW", color: "pink" }
+                    ],
+                    points: [
+                        "Multi-timeframe structural dashboard (4h, 1h, 15m, 5m, 1m) with Top/Bottom boundaries.",
+                        "Scale-in sizing logic, loss-containment rules, and trade-log telemetry operational.",
+                        "Risk rules validated in live markets before full execution automation."
+                    ]
+                },
+
+                /* SLIDE 5 (05 • THE REMAINING 10% LAYER) */
+                {
+                    type: "tmv-layer",
+                    pill: "05 · 10% LAYER",
+                    title: "05 · THE REMAINING 10% LAYER",
+                    subtitle: "TRUE MARKET VALUE (TMV) & GREEN / GOLD / BLUE STATES",
+                    headerColor: "cyan",
+                    states: [
+                        { name: "GREEN STATE", color: "green", tag: "STRUCTURE ALIGNED" },
+                        { name: "GOLD STATE", color: "yellow", tag: "KEY CONFIRMATION" },
+                        { name: "BLUE VECTOR", color: "blue", tag: "TMV CROSS-POINT" }
+                    ],
+                    leftHeading: "HUMAN-EYE TMV EDGE",
+                    leftColor: "cyan",
+                    leftPoints: [
+                        "True Market Value (TMV): cross-point & directional vector read.",
+                        "Maps Blue cycle against target assets (crypto, indices, oil, FX).",
+                        "Visual synthesis not yet reliably automated by AI alone."
+                    ],
+                    rightHeading: "DISCIPLINED ENGINEERING BOUNDARY",
+                    rightColor: "purple",
+                    rightPoints: [
+                        "AI accelerates analytics & tooling; human gates final execution.",
+                        "Formal CV/automation waits until cross-asset TMV rules lock.",
+                        "Clear separation between dashboard analytics and live fills."
+                    ]
+                },
+
+                /* SLIDE 6 (06 • 2026 LIVE TESTING WINDOW — UPDATED THROUGH NOV 27) */
+                {
+                    type: "testing-window",
+                    pill: "06 · NOV 18–27",
+                    title: "06 · 2026 LIVE TESTING WINDOW",
+                    subtitle: "JUN 7 20:24:21 – NOV 27 11:30:58 · POST-ADJ NOV 18 18:12+",
+                    headerColor: "purple",
+                    kpis: [
+                        { label: "POST WIN RATE", value: "76.67%", badge: "▲ +11.59 PP (VS 65.08%)", color: "green" },
+                        { label: "POST PROFIT FACTOR", value: "6.28", badge: "▲ VS 0.74 PRE-ADJ", color: "cyan" },
+                        { label: "POST PAYOFF RATIO", value: "1.91", badge: "▲ VS 0.39 PRE-ADJ", color: "yellow" },
+                        { label: "MAX WIN STREAK", value: "23", badge: "✓ LATE NOV 25–27", color: "pink" }
+                    ],
+                    callouts: [
+                        { sign: "✓", label: "POST CLOSED TRADES", val: "30 (71 FILLS)", color: "green" },
+                        { sign: "✓", label: "FULL AUDIT SAMPLE", val: "156 TRADES / 386 FILLS", color: "cyan" },
+                        { sign: "✓", label: "MAX LOSS STREAK", val: "4 CONSECUTIVE", color: "orange" }
+                    ],
+                    bars: [
+                        { label: "POST-ADJ VOLUME SHARE (ALL-TIME)", disp: "40.9%", pct: 40.9, color: "green" },
+                        { label: "PRE-ADJ VOLUME SHARE (ALL-TIME)", disp: "59.1%", pct: 59.1, color: "orange" },
+                        { label: "POST-ADJ FILLS SHARE (71 / 386)", disp: "18.4%", pct: 18.4, color: "cyan" },
+                        { label: "7D & 14D ROLLING POST-ADJ SHARE", disp: "100%", pct: 100, color: "pink" }
+                    ]
+                },
+
+                /* SLIDE 7 (07 • BEFORE VS. AFTER NOV 18 UPGRADE — UPDATED) */
+                {
+                    type: "before-after",
+                    pill: "07 · THEN VS NOW",
+                    title: "07 · BEFORE VS. AFTER NOV 18 UPGRADE",
+                    subtitle: "126 PRE-ADJUSTMENT TRADES VS. 30 POST-ADJUSTMENT TRADES",
+                    headerColor: "pink",
+                    rows: [
+                        { metric: "WIN RATE", pre: "65.08%", post: "76.67%", impact: "+11.59 PP", color: "green" },
+                        { metric: "PROFIT FACTOR", pre: "0.74", post: "6.28", impact: "▲ +5.54 LEAP", color: "cyan" },
+                        { metric: "PAYOFF RATIO", pre: "0.39", post: "1.91", impact: "▲ NEARLY 2X", color: "yellow" },
+                        { metric: "AVG WIN SIZE", pre: "BASELINE", post: "+71.6%", impact: "+71.6% SCALED UP", color: "green" },
+                        { metric: "AVG LOSS SIZE", pre: "BASELINE", post: "-64.5%", impact: "-64.5% CUT", color: "cyan" },
+                        { metric: "AVG HOLDING TIME", pre: "7.25 HOURS", post: "3.82 HOURS", impact: "-47.3% FASTER", color: "pink" },
+                        { metric: "FEE DRAG", pre: "0.0296%", post: "0.0237%", impact: "-19.9% LOWER", color: "orange" }
+                    ]
+                },
+
+                /* SLIDE 8 (08 • DRAWDOWN DISCIPLINE) */
+                {
+                    type: "drawdown",
+                    pill: "08 · DRAWDOWN",
+                    title: "08 · DRAWDOWN DISCIPLINE",
+                    subtitle: "112.7% (>100%) DEFICIT RECOVERY & NET-POSITIVE FLIP",
+                    headerColor: "red",
+                    kpis: [
+                        { label: "DEFICIT RECOVERED", value: "112.7%", badge: "▲ >100% CLEARED", color: "green" },
+                        { label: "CUMULATIVE PNL", value: "NET POSITIVE", badge: "✓ POST-NOV 18 FLIP", color: "yellow" },
+                        { label: "AVG LOSS SHIFT", value: "-64.5%", badge: "✓ TIGHTER RISK", color: "cyan" },
+                        { label: "HOLD DURATION", value: "3.82H", badge: "✓ -47.3% EXPOSURE", color: "pink" }
+                    ],
+                    leftHeading: "PURE TRADING RECOVERY",
+                    leftColor: "green",
+                    leftPoints: [
+                        "Recovered 112.7% of peak-to-trough CSV trading deficit.",
+                        "Cumulative closed-trade performance pushed into net-positive.",
+                        "Faster 3.82h average hold & -64.5% loss size stabilized curve."
+                    ],
+                    rightHeading: "HYPERLIQUID UI DRAWDOWN NOTE",
+                    rightColor: "yellow",
+                    rightPoints: [
+                        "Native UI % drawdown uses Total Account Equity.",
+                        "External withdrawals lower equity and distort UI % drawdown.",
+                        "Pure trading P&L separates cash-flow moves from edge."
+                    ]
+                },
+
+                /* SLIDE 9 (09 • CROSS-MARKET REACH — UPDATED NOV 27) */
+                {
+                    type: "markets",
+                    pill: "09 · MARKETS",
+                    title: "09 · CROSS-MARKET REACH",
+                    subtitle: "386 FILLS · NOTIONAL VOLUME & SHORT / LONG SPLIT",
+                    headerColor: "orange",
+                    kpis: [
+                        { label: "SHORT VOLUME", value: "58.8%", badge: "▲ 56.0% SHORT FILLS", color: "pink" },
+                        { label: "LONG VOLUME", value: "41.2%", badge: "▲ 44.0% LONG FILLS", color: "green" },
+                        { label: "BTC SHARE", value: "22.5% VOL", badge: "21.2% FILLS (82)", color: "orange" },
+                        { label: "S&P 500 SHARE", value: "21.8% VOL", badge: "14.2% FILLS (55)", color: "cyan" }
+                    ],
+                    bars: [
+                        { label: "BTC · 21.2% FILLS (82)", disp: "22.5% VOL", pct: 22.5, color: "orange" },
+                        { label: "S&P 500 · 14.2% FILLS (55)", disp: "21.8% VOL", pct: 21.8, color: "green" },
+                        { label: "XLM · 21.0% FILLS (81)", disp: "17.6% VOL", pct: 17.6, color: "cyan" },
+                        { label: "BRENT OIL · 13.0% FILLS (50)", disp: "13.0% VOL", pct: 13.0, color: "yellow" },
+                        { label: "EURUSD · 5.2% FILLS (20)", disp: "9.3% VOL", pct: 9.3, color: "purple" },
+                        { label: "OTHER (PUMP, XRP, WTI, GOLD, SOL, HYPE) · 25.4%", disp: "15.8% VOL", pct: 15.8, color: "pink" }
+                    ],
+                    callouts: [
+                        { sign: "▲", label: "SHORT EXPOSURE", val: "58.8% VOL / 56.0% FILLS", color: "pink" },
+                        { sign: "▲", label: "LONG EXPOSURE", val: "41.2% VOL / 44.0% FILLS", color: "green" },
+                        { sign: "✓", label: "MULTI-ASSET REACH", val: "CRYPTO · IDX · OIL · FX", color: "cyan" }
+                    ]
+                },
+
+                /* SLIDE 10 (10 • STRATEGIC ROADMAP) */
+                {
+                    type: "roadmap",
+                    pill: "10 · ROADMAP",
+                    title: "10 · STRATEGIC ROADMAP",
+                    subtitle: "PHASED PROGRESSION · VALIDATION TO MEASURED SCALE",
+                    headerColor: "yellow",
+                    phases: [
+                        {
+                            phase: "PHASE 1 · CURRENT (~80%)",
+                            title: "RISK & VISUAL LOCK",
+                            color: "green",
+                            items: [
+                                "Maintain post-Nov 18 risk rules & small-size discipline.",
+                                "Standardize Green / Gold / Blue & cross-asset TMV reads."
+                            ]
+                        },
+                        {
+                            phase: "PHASE 2 · NEXT (FINAL 10%)",
+                            title: "SELECTIVE AUTOMATION",
+                            color: "cyan",
+                            items: [
+                                "Automate risk guardrails, alerts & journal logging via AI.",
+                                "Formalize TMV vector checks before deeper code automation."
+                            ]
+                        },
+                        {
+                            phase: "PHASE 3 · SCALING",
+                            title: "MEASURED SIZE GROWTH",
+                            color: "pink",
+                            items: [
+                                "Scale sizing in controlled steps after benchmarks hold.",
+                                "Connect 2026 risk discipline to 1BB+ OANDA capacity."
+                            ]
+                        }
+                    ]
+                },
+
+                /* SLIDE 11 (11 • CLOSING SUMMARY) */
+                {
+                    type: "closing",
+                    pill: "11 · SUMMARY",
+                    title: "11 · PROVEN EDGE. SHARPER RISK. BUILT TO SCALE.",
+                    subtitle: "WILLIAM MARTINEZ · ANALYTICA84.COM",
+                    headerColor: "green",
+                    quote: "\"Finds the opportunities. You make the call...\"",
+                    callouts: [
+                        { sign: "✓", label: "2021–2024 OANDA SCALE", val: "1BB+ · 84.1% (1,808 TRADES)", color: "cyan" },
+                        { sign: "▲", label: "DEFICIT RECOVERY", val: "112.7% (>100% NET-POSITIVE)", color: "green" },
+                        { sign: "▲", label: "POST-NOV 18 EFFICIENCY", val: "76.67% WR · 6.28 PF · 1.91 PR", color: "yellow" },
+                        { sign: "▲", label: "STREAK & SPEED", val: "23 WIN STREAK · 3.82H HOLD", color: "pink" },
+                        { sign: "✓", label: "ENGINEERING STATUS", val: "~80% BUILT · RISK-FIRST", color: "purple" }
+                    ],
+                    disclaimer: "Analytical and educational market visualization software. Analytica84 provides structural market intelligence; all trading and execution decisions remain solely with the user."
+                }
+            ];
+
+            /* =====================================================================
+               3. APPLICATION STATE & DOM HELPERS
+               ===================================================================== */
+            var state = {
+                index: 0,
+                presenting: false
+            };
+
+            function clearEl(el) {
+                if (!el) return;
+                while (el.firstChild) {
+                    el.removeChild(el.firstChild);
+                }
+            }
+
+            function el(tag, className, text) {
+                var node = document.createElement(tag);
+                if (className) node.className = className;
+                if (text !== undefined && text !== null) node.textContent = String(text);
+                return node;
+            }
+
+            function makeSevenDashes() {
+                var wrap = el("div", "crayon-dashes");
+                wrap.setAttribute("aria-hidden", "true");
+                var order = ["red", "orange", "yellow", "green", "cyan", "purple", "pink"];
+                for (var i = 0; i < order.length; i++) {
+                    wrap.appendChild(el("span", "crayon-dash " + CRAYONS[order[i]].bg));
+                }
+                return wrap;
+            }
+
+            function makeMediaAnchor(imgSpec) {
+                var box = el("div", "media-anchor-box");
+                var img = document.createElement("img");
+                img.src = imgSpec.src;
+                img.alt = imgSpec.alt;
+                img.className = "media-img " + (imgSpec.variant || "");
+
+                img.addEventListener("error", function () {
+                    if (img.parentNode) {
+                        img.style.display = "none";
+                        var badge = el("div", "media-fallback-badge");
+                        badge.appendChild(el("span", "c-yellow", "▣"));
+                        badge.appendChild(el("span", null, "IMAGE ASSET: " + imgSpec.src));
+                        box.insertBefore(badge, box.firstChild);
+                    }
+                });
+
+                box.appendChild(img);
+                if (imgSpec.caption) {
+                    box.appendChild(el("div", "media-caption tabular-nums", imgSpec.caption));
+                }
+                return box;
+            }
+
+            function makeKpiGrid(kpis) {
+                var grid = el("div", "grid-4");
+                kpis.forEach(function (k) {
+                    var c = getCrayon(k.color);
+                    var card = el("div", "showcase-box");
+                    card.style.borderColor = c.border;
+
+                    var top = el("div", "box-top-row");
+                    top.appendChild(el("span", "box-label", k.label));
+
+                    var pill = el("span", "box-pill tabular-nums " + c.css, k.badge);
+                    pill.style.backgroundColor = c.tint;
+                    pill.style.borderColor = c.border;
+                    top.appendChild(pill);
+
+                    card.appendChild(top);
+                    card.appendChild(el("div", "box-metric tabular-nums", k.value));
+                    grid.appendChild(card);
+                });
+                return grid;
+            }
+
+            function makeCalloutStack(items) {
+                var stack = el("div", "callout-stack");
+                items.forEach(function (item) {
+                    var c = getCrayon(item.color);
+                    var row = el("div", "callout-row");
+
+                    var strip = el("span", "callout-strip " + c.bg);
+                    strip.setAttribute("aria-hidden", "true");
+                    row.appendChild(strip);
+
+                    var left = el("div", "callout-left");
+                    var sign = el("span", "callout-sign " + c.css, item.sign);
+                    sign.style.backgroundColor = c.tint;
+                    sign.style.borderColor = c.border;
+                    sign.setAttribute("aria-hidden", "true");
+
+                    left.appendChild(sign);
+                    left.appendChild(el("span", "callout-title", item.label));
+
+                    row.appendChild(left);
+                    row.appendChild(el("span", "callout-val tabular-nums " + c.css, item.val));
+                    stack.appendChild(row);
+                });
+                return stack;
+            }
+
+            function makeBulletList(points, bulletColor) {
+                var c = getCrayon(bulletColor);
+                var ul = el("ul", "clean-list");
+                points.forEach(function (pt) {
+                    var li = el("li");
+                    li.appendChild(el("span", "clean-bullet " + c.css, "▸"));
+                    li.appendChild(el("span", null, pt));
+                    ul.appendChild(li);
+                });
+                return ul;
+            }
+
+            function makeBenchmarkBars(bars) {
+                var group = el("div", "bar-group");
+                bars.forEach(function (b) {
+                    var c = getCrayon(b.color);
+                    var pct = Math.max(0, Math.min(100, parseFloat(b.pct) || 0));
+
+                    var row = el("div", "bar-row");
+                    var labels = el("div", "bar-labels");
+                    labels.appendChild(el("span", "bar-name tabular-nums", b.label));
+                    labels.appendChild(el("span", "bar-num tabular-nums " + c.css, b.disp));
+
+                    var track = el("div", "bar-track");
+                    var fill = el("div", "bar-fill " + c.bg);
+                    fill.style.width = pct + "%";
+                    track.appendChild(fill);
+
+                    row.appendChild(labels);
+                    row.appendChild(track);
+                    group.appendChild(row);
+                });
+                return group;
+            }
+
+            /* =====================================================================
+               4. SLIDE RENDERER & CHROME SYNC
+               ===================================================================== */
+            function syncChrome() {
+                var total = SLIDES.length;
+                var current = state.index + 1;
+
+                // Progress strip (7 crayon segments)
+                var strip = document.getElementById("crayonProgressBar");
+                if (strip) {
+                    var segs = strip.querySelectorAll("[data-seg]");
+                    var lit = Math.ceil((current / total) * segs.length);
+                    for (var i = 0; i < segs.length; i++) {
+                        segs[i].style.opacity = i < lit ? "1" : "0.18";
+                    }
+                }
+
+                // Prev / Next buttons
+                var prevBtn = document.getElementById("prevSlideBtn");
+                var nextBtn = document.getElementById("nextSlideBtn");
+                if (prevBtn) prevBtn.disabled = state.index <= 0;
+                if (nextBtn) nextBtn.disabled = state.index >= total - 1;
+
+                // Jump pills
+                var pillsWrap = document.getElementById("slideJumpPills");
+                if (pillsWrap) {
+                    clearEl(pillsWrap);
+                    SLIDES.forEach(function (s, idx) {
+                        var c = getCrayon(s.headerColor);
+                        var isCur = idx === state.index;
+                        var p = el("button", "jump-pill tabular-nums" + (isCur ? " is-active" : ""), s.pill);
+                        p.type = "button";
+                        p.setAttribute("aria-pressed", isCur ? "true" : "false");
+                        if (isCur) {
+                            p.style.borderColor = c.hex;
+                            p.style.backgroundColor = c.tint;
+                            p.style.color = "#ffffff";
+                        }
+                        (function (target) {
+                            p.addEventListener("click", function () {
+                                goToSlide(target);
+                            });
+                        })(idx);
+                        pillsWrap.appendChild(p);
+                    });
+                }
+            }
+
+            function renderSlide() {
+                var stage = document.getElementById("slideStage");
+                if (!stage) return;
+                clearEl(stage);
+
+                var slide = SLIDES[state.index] || SLIDES[0];
+                var hColor = getCrayon(slide.headerColor);
+                var totalStr = String(SLIDES.length);
+                var currStr = String(state.index + 1);
+
+                // Header Row
+                var headRow = el("div", "slide-header-row");
+                var leftHead = el("div", "slide-title-group");
+                leftHead.appendChild(makeSevenDashes());
+                leftHead.appendChild(el("h1", "slide-title " + hColor.css, slide.title));
+
+                var rightHead = el("div", "slide-meta-right");
+                rightHead.appendChild(el("span", "slide-subtitle-tag tabular-nums", slide.subtitle));
+
+                var badge = el("span", "slide-counter-badge tabular-nums " + hColor.css, currStr + " / " + totalStr);
+                badge.style.borderColor = hColor.border;
+                rightHead.appendChild(badge);
+
+                headRow.appendChild(leftHead);
+                headRow.appendChild(rightHead);
+                stage.appendChild(headRow);
+
+                // Body by Slide Layout Type
+                if (slide.type === "hero") {
+                    var heroBox = el("div", "hero-banner");
+                    heroBox.appendChild(makeMediaAnchor(slide.image));
+                    heroBox.appendChild(el("div", "hero-quote", slide.quote));
+                    stage.appendChild(heroBox);
+                    stage.appendChild(makeKpiGrid(slide.kpis));
+                    stage.appendChild(makeCalloutStack(slide.callouts));
+                } else if (slide.type === "foundation") {
+                    var topSplit = el("div", "grid-split-12");
+                    var leftCol = el("div", "span-7");
+                    leftCol.appendChild(makeMediaAnchor(slide.image));
+                    var rightCol = el("div", "span-5 showcase-box");
+                    rightCol.appendChild(el("div", "box-label c-red", "PROVEN TRACK RECORD"));
+                    rightCol.appendChild(makeBulletList(slide.points, "green"));
+                    rightCol.appendChild(makeCalloutStack(slide.callouts));
+                    topSplit.appendChild(leftCol);
+                    topSplit.appendChild(rightCol);
+                    stage.appendChild(topSplit);
+                    stage.appendChild(makeKpiGrid(slide.kpis));
+                } else if (slide.type === "split-compare") {
+                    var twoCol = el("div", "grid-2");
+                    var lCard = el("div", "showcase-box");
+                    var lc = getCrayon(slide.leftColor);
+                    lCard.style.borderColor = lc.border;
+                    lCard.appendChild(el("div", "box-label " + lc.css, slide.leftHeading));
+                    lCard.appendChild(makeBulletList(slide.leftPoints, slide.leftColor));
+
+                    var rCard = el("div", "showcase-box");
+                    var rc = getCrayon(slide.rightColor);
+                    rCard.style.borderColor = rc.border;
+                    rCard.appendChild(el("div", "box-label " + rc.css, slide.rightHeading));
+                    rCard.appendChild(makeBulletList(slide.rightPoints, slide.rightColor));
+
+                    twoCol.appendChild(lCard);
+                    twoCol.appendChild(rCard);
+                    stage.appendChild(twoCol);
+                    stage.appendChild(makeKpiGrid(slide.kpis));
+                } else if (slide.type === "engine") {
+                    stage.appendChild(makeMediaAnchor(slide.image));
+                    var pGrid = el("div", "grid-3");
+                    slide.pillars.forEach(function (p) {
+                        var pc = getCrayon(p.color);
+                        var card = el("div", "showcase-box");
+                        card.style.borderColor = pc.border;
+
+                        var top = el("div", "box-top-row");
+                        top.appendChild(el("span", "box-label " + pc.css, p.title));
+                        var tag = el("span", "box-pill tabular-nums " + pc.css, p.metric);
+                        tag.style.backgroundColor = pc.tint;
+                        tag.style.borderColor = pc.border;
+                        top.appendChild(tag);
+
+                        card.appendChild(top);
+                        card.appendChild(makeBulletList(p.points, p.color));
+                        pGrid.appendChild(card);
+                    });
+                    stage.appendChild(pGrid);
+                } else if (slide.type === "milestone") {
+                    stage.appendChild(makeKpiGrid(slide.kpis));
+                    var mSplit = el("div", "grid-split-12");
+                    var mLeft = el("div", "span-7");
+                    mLeft.appendChild(makeMediaAnchor(slide.image));
+                    var mRight = el("div", "span-5 showcase-box");
+                    mRight.style.borderColor = CRAYONS.green.border;
+                    mRight.appendChild(el("div", "box-label c-green", "OPERATIONAL & RISK-FIRST"));
+                    mRight.appendChild(makeBulletList(slide.points, "cyan"));
+                    mSplit.appendChild(mLeft);
+                    mSplit.appendChild(mRight);
+                    stage.appendChild(mSplit);
+                } else if (slide.type === "tmv-layer") {
+                    var sGrid = el("div", "grid-3");
+                    slide.states.forEach(function (st) {
+                        var sc = getCrayon(st.color);
+                        var sCard = el("div", "showcase-box");
+                        sCard.style.borderColor = sc.border;
+                        sCard.appendChild(el("div", "box-label " + sc.css, st.tag));
+                        sCard.appendChild(el("div", "box-metric " + sc.css, st.name));
+                        sGrid.appendChild(sCard);
+                    });
+                    stage.appendChild(sGrid);
+
+                    var tSplit = el("div", "grid-2");
+                    var tL = el("div", "showcase-box");
+                    var tLC = getCrayon(slide.leftColor);
+                    tL.style.borderColor = tLC.border;
+                    tL.appendChild(el("div", "box-label " + tLC.css, slide.leftHeading));
+                    tL.appendChild(makeBulletList(slide.leftPoints, slide.leftColor));
+
+                    var tR = el("div", "showcase-box");
+                    var tRC = getCrayon(slide.rightColor);
+                    tR.style.borderColor = tRC.border;
+                    tR.appendChild(el("div", "box-label " + tRC.css, slide.rightHeading));
+                    tR.appendChild(makeBulletList(slide.rightPoints, slide.rightColor));
+
+                    tSplit.appendChild(tL);
+                    tSplit.appendChild(tR);
+                    stage.appendChild(tSplit);
+                } else if (slide.type === "testing-window") {
+                    stage.appendChild(makeKpiGrid(slide.kpis));
+                    var wSplit = el("div", "grid-split-12");
+                    var wLeft = el("div", "span-5 showcase-box");
+                    wLeft.style.borderColor = CRAYONS.purple.border;
+                    wLeft.appendChild(el("div", "box-label c-purple", "SAMPLE & STREAK COUNTS"));
+                    wLeft.appendChild(makeCalloutStack(slide.callouts));
+
+                    var wRight = el("div", "span-7 showcase-box");
+                    wRight.style.borderColor = CRAYONS.green.border;
+                    wRight.appendChild(el("div", "box-label c-green", "VOLUME & ACTIVITY SHARE"));
+                    wRight.appendChild(makeBenchmarkBars(slide.bars));
+
+                    wSplit.appendChild(wLeft);
+                    wSplit.appendChild(wRight);
+                    stage.appendChild(wSplit);
+                } else if (slide.type === "before-after") {
+                    var tWrap = el("div", "data-table-wrap");
+                    var tbl = el("table", "data-table tabular-nums");
+                    var thead = document.createElement("thead");
+                    var hTr = document.createElement("tr");
+                    ["METRIC", "PRE-ADJUSTMENT (126 TRADES)", "POST-ADJUSTMENT (30 TRADES)", "NET SHIFT"].forEach(function (h) {
+                        hTr.appendChild(el("th", null, h));
+                    });
+                    thead.appendChild(hTr);
+                    tbl.appendChild(thead);
+
+                    var tbody = document.createElement("tbody");
+                    slide.rows.forEach(function (r) {
+                        var rc = getCrayon(r.color);
+                        var tr = document.createElement("tr");
+                        tr.appendChild(el("td", null, r.metric));
+                        tr.appendChild(el("td", null, r.pre));
+                        var postTd = el("td", rc.css, r.post);
+                        postTd.style.fontWeight = "700";
+                        tr.appendChild(postTd);
+                        var impTd = el("td", rc.css, r.impact);
+                        impTd.style.fontWeight = "800";
+                        tr.appendChild(impTd);
+                        tbody.appendChild(tr);
+                    });
+                    tbl.appendChild(tbody);
+                    tWrap.appendChild(tbl);
+                    stage.appendChild(tWrap);
+                } else if (slide.type === "drawdown") {
+                    stage.appendChild(makeKpiGrid(slide.kpis));
+                    var dSplit = el("div", "grid-2");
+                    var dL = el("div", "showcase-box");
+                    dL.style.borderColor = CRAYONS.green.border;
+                    dL.appendChild(el("div", "box-label c-green", slide.leftHeading));
+                    dL.appendChild(makeBulletList(slide.leftPoints, "green"));
+
+                    var dR = el("div", "showcase-box");
+                    dR.style.borderColor = CRAYONS.yellow.border;
+                    dR.appendChild(el("div", "box-label c-yellow", slide.rightHeading));
+                    dR.appendChild(makeBulletList(slide.rightPoints, "yellow"));
+
+                    dSplit.appendChild(dL);
+                    dSplit.appendChild(dR);
+                    stage.appendChild(dSplit);
+                } else if (slide.type === "markets") {
+                    stage.appendChild(makeKpiGrid(slide.kpis));
+                    var mkSplit = el("div", "grid-split-12");
+                    var mkBars = el("div", "span-7 showcase-box");
+                    mkBars.style.borderColor = CRAYONS.orange.border;
+                    mkBars.appendChild(el("div", "box-label c-orange", "NOTIONAL VOLUME SHARE BY MARKET"));
+                    mkBars.appendChild(makeBenchmarkBars(slide.bars));
+
+                    var mkCalls = el("div", "span-5 showcase-box");
+                    mkCalls.style.borderColor = CRAYONS.cyan.border;
+                    mkCalls.appendChild(el("div", "box-label c-cyan", "DIRECTION & ASSET REACH"));
+                    mkCalls.appendChild(makeCalloutStack(slide.callouts));
+
+                    mkSplit.appendChild(mkBars);
+                    mkSplit.appendChild(mkCalls);
+                    stage.appendChild(mkSplit);
+                } else if (slide.type === "roadmap") {
+                    var rGrid = el("div", "grid-3");
+                    slide.phases.forEach(function (ph) {
+                        var pc = getCrayon(ph.color);
+                        var card = el("div", "showcase-box");
+                        card.style.borderColor = pc.border;
+
+                        var top = el("div", "box-top-row");
+                        top.appendChild(el("span", "box-label " + pc.css, ph.phase));
+                        var pill = el("span", "box-pill " + pc.css, ph.title);
+                        pill.style.backgroundColor = pc.tint;
+                        pill.style.borderColor = pc.border;
+                        top.appendChild(pill);
+
+                        card.appendChild(top);
+                        card.appendChild(makeBulletList(ph.items, ph.color));
+                        rGrid.appendChild(card);
+                    });
+                    stage.appendChild(rGrid);
+                } else if (slide.type === "closing") {
+                    var cBox = el("div", "hero-banner");
+                    cBox.appendChild(el("div", "hero-quote", slide.quote));
+                    cBox.appendChild(el("div", "box-sub", "WILLIAM MARTINEZ · FOUNDER · ANALYTICA84.COM"));
+                    stage.appendChild(cBox);
+                    stage.appendChild(makeCalloutStack(slide.callouts));
+                    stage.appendChild(el("div", "disclaimer-box", slide.disclaimer));
+                }
+
+                syncChrome();
+            }
+
+            /* =====================================================================
+               5. NAVIGATION, PRESENT MODE & KEYBOARD BINDINGS
+               ===================================================================== */
+            function goToSlide(idx) {
+                var maxIdx = SLIDES.length - 1;
+                var clamped = Math.max(0, Math.min(maxIdx, idx));
+                state.index = clamped;
+                renderSlide();
+                try {
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                } catch (e) {
+                    window.scrollTo(0, 0);
+                }
+            }
+
+            function nextSlide() {
+                if (state.index < SLIDES.length - 1) {
+                    goToSlide(state.index + 1);
+                }
+            }
+
+            function prevSlide() {
+                if (state.index > 0) {
+                    goToSlide(state.index - 1);
+                }
+            }
+
+            function togglePresentMode() {
+                state.presenting = !state.presenting;
+                var btn = document.getElementById("presentToggleBtn");
+                try {
+                    if (state.presenting) {
+                        document.body.classList.add("is-presenting");
+                    } else {
+                        document.body.classList.remove("is-presenting");
+                    }
+                } catch (e) { /* safe fallback */ }
+
+                if (btn) {
+                    if (state.presenting) {
+                        btn.textContent = "EXIT PRESENT";
+                        btn.classList.add("btn-present-active");
+                    } else {
+                        btn.textContent = "PRESENT MODE";
+                        btn.classList.remove("btn-present-active");
+                    }
+                }
+            }
+
+            function bindEvents() {
+                var prevBtn = document.getElementById("prevSlideBtn");
+                var nextBtn = document.getElementById("nextSlideBtn");
+                var presentBtn = document.getElementById("presentToggleBtn");
+
+                if (prevBtn) prevBtn.addEventListener("click", prevSlide);
+                if (nextBtn) nextBtn.addEventListener("click", nextSlide);
+                if (presentBtn) presentBtn.addEventListener("click", togglePresentMode);
+
+                document.addEventListener("keydown", function (e) {
+                    if (!e) return;
+                    if (e.key === "ArrowRight" || e.key === " ") {
+                        e.preventDefault();
+                        nextSlide();
+                    } else if (e.key === "ArrowLeft") {
+                        e.preventDefault();
+                        prevSlide();
+                    } else if (e.key === "Escape" && state.presenting) {
+                        togglePresentMode();
+                    }
+                });
+            }
+
+            function init() {
+                try {
+                    bindEvents();
+                    renderSlide();
+                } catch (err) {
+                    var stage = document.getElementById("slideStage");
+                    if (stage) {
+                        clearEl(stage);
+                        var errBox = el("div", "showcase-box");
+                        errBox.appendChild(el("div", "box-label c-red", "ANALYTICA84"));
+                        errBox.appendChild(el("div", "box-metric", "PRESENTATION READY"));
+                        stage.appendChild(errBox);
+                    }
+                }
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>
