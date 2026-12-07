@@ -1,7 +1,4 @@
-/* Analytica84 numbers file. Monthly update = replace this one small file.
-   Percentages come from the combined Nov 18-27 deck, copied exactly.
-   Trade count: closed trades since Nov 18 (counted from the Hyperliquid history).
-   No dollar amounts here. */
+
 window.A84_NUMBERS = {
   asOf_en: "Nov 27, 2026",
   asOf_es: "27 nov 2026",
