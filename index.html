@@ -479,24 +479,24 @@
         </div>
         <div class="now-grid">
             <div class="ncard">
-                <div class="big c1" data-k="winRate">—</div>
+                <div class="big c2" id="p-trades">—</div>
+                <div class="nm" data-en="Closed trades since Nov 18" data-es="Operaciones cerradas desde el 18 de nov">Closed trades since Nov 18</div>
+                <div class="def" id="p-trades-sub">—</div>
+            </div>
+            <div class="ncard">
+                <div class="big c1" id="p-win">—</div>
                 <div class="nm" data-en="Win rate" data-es="Tasa de acierto">Win rate</div>
-                <div class="def" data-en="The share of closed trades that made money." data-es="La parte de las operaciones cerradas que ganaron dinero.">The share of closed trades that made money.</div>
+                <div class="def" id="p-win-sub">—</div>
             </div>
             <div class="ncard">
-                <div class="big c2" data-k="profitFactor">—</div>
+                <div class="big c2" id="p-pf">—</div>
                 <div class="nm" data-en="Profit factor" data-es="Factor de beneficio">Profit factor</div>
-                <div class="def" data-en="For every 1 lost, this much was won. Above 1 means winners beat losers." data-es="Por cada 1 perdido, esto es lo que se ganó. Más de 1 significa que las ganancias superan a las pérdidas.">For every 1 lost, this much was won. Above 1 means winners beat losers.</div>
+                <div class="def" id="p-pf-sub">—</div>
             </div>
             <div class="ncard">
-                <div class="big c3" data-k="deficitRecovery">—</div>
-                <div class="nm" data-en="Deficit recovery" data-es="Recuperación del déficit">Deficit recovery</div>
-                <div class="def" data-en="How much of the earlier dip was won back. Over 100% means fully back, and then some." data-es="Cuánto de la caída anterior se recuperó. Más de 100% significa recuperado por completo, y un poco más.">How much of the earlier dip was won back. Over 100% means fully back, and then some.</div>
-            </div>
-            <div class="ncard">
-                <div class="big c4" data-k="avgLossCut">—</div>
-                <div class="nm" data-en="Average loss cut" data-es="Pérdida promedio reducida">Average loss cut</div>
-                <div class="def" data-en="How much smaller the average losing trade is, compared with before Nov 18." data-es="Cuánto más pequeña es la pérdida promedio, comparada con antes del 18 de nov.">How much smaller the average losing trade is, compared with before Nov 18.</div>
+                <div class="big c4" id="p-before">—</div>
+                <div class="nm" data-en="Win rate before the upgrade" data-es="Tasa de acierto antes de la mejora">Win rate before the upgrade</div>
+                <div class="def" id="p-before-sub">—</div>
             </div>
         </div>
         <div class="now-foot">
@@ -597,23 +597,36 @@
         var LANG = 'en';
         function fillNumbers() {
             var N = window.A84_NUMBERS || {};
-            document.querySelectorAll('[data-k]').forEach(function (el) {
-                var v = N[el.getAttribute('data-k')];
-                el.textContent = (v === undefined || v === null || v === '') ? '—' : v;
-            });
+            var P = N.progression;
+            var es = LANG === 'es';
+            function put(id, text) { var el = document.getElementById(id); if (el) el.textContent = text || '—'; }
             var chip = document.getElementById('trades-chip');
             var line = document.getElementById('asof-line');
-            if (N.tradesSince) {
-                var thru = LANG === 'es' ? (N.tradesThrough_es || '') : (N.tradesThrough_en || '');
-                chip.textContent = LANG === 'es'
-                    ? N.tradesSince + ' operaciones desde el 18 nov'
-                    : N.tradesSince + ' trades since Nov 18';
-                if (thru) chip.textContent += LANG === 'es' ? ' (hasta ' + thru + ')' : ' (through ' + thru + ')';
-            } else { chip.textContent = '—'; }
-            var asOf = LANG === 'es' ? N.asOf_es : N.asOf_en;
-            if (asOf) {
-                line.textContent = LANG === 'es' ? 'Porcentajes al ' + asOf : 'Percentages as of ' + asOf;
-            } else { line.textContent = '—'; }
+            if (!P) {
+                ['p-trades','p-trades-sub','p-win','p-win-sub','p-pf','p-pf-sub','p-before','p-before-sub'].forEach(function (id) { put(id, '—'); });
+                chip.textContent = '—'; line.textContent = '—';
+                return;
+            }
+            var thru = es ? P.through_es : P.through_en;
+            var pts = P.points || [];
+            put('p-trades', String(P.trades));
+            put('p-trades-sub', es ? 'Hasta el ' + thru : 'Through ' + thru);
+            put('p-win', P.winRate);
+            put('p-win-sub', pts.map(function (p) {
+                return es ? p.winRate + ' con ' + p.trades + ' operaciones (' + p.date_es + ')'
+                          : p.winRate + ' at ' + p.trades + ' trades (' + p.date_en + ')';
+            }).join(' \u2192 '));
+            put('p-pf', P.profitFactor);
+            put('p-pf-sub', (es ? 'Por cada 1 perdido, esto es lo que se ganó. ' : 'For every 1 lost, this much was won. ') +
+                pts.map(function (p) { return p.profitFactor + ' (' + (es ? p.date_es : p.date_en) + ')'; }).join(' \u2192 ') + '.');
+            if (P.before) {
+                put('p-before', P.before.winRate);
+                put('p-before-sub', (es ? P.before.label_es : P.before.label_en) + ' \u00b7 ' + P.before.trades + (es ? ' operaciones cerradas.' : ' closed trades.'));
+            }
+            chip.textContent = es
+                ? P.trades + ' operaciones desde el 18 nov (hasta ' + thru + ')'
+                : P.trades + ' trades since Nov 18 (through ' + thru + ')';
+            line.textContent = es ? 'Cifras hasta el ' + thru : 'Figures through ' + thru;
         }
         function setLang(lang) {
             LANG = lang;
