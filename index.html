@@ -498,6 +498,16 @@
                 <div class="nm" data-en="Win rate before the upgrade" data-es="Tasa de acierto antes de la mejora">Win rate before the upgrade</div>
                 <div class="def" id="p-before-sub">—</div>
             </div>
+            <div class="ncard">
+                <div class="big c1" id="p-ret">—</div>
+                <div class="nm" data-en="Return since Nov 18" data-es="Rendimiento desde el 18 de nov">Return since Nov 18</div>
+                <div class="def" id="p-ret-sub">—</div>
+            </div>
+            <div class="ncard">
+                <div class="big c4" id="p-ret-before">—</div>
+                <div class="nm" data-en="Return before the upgrade" data-es="Rendimiento antes de la mejora">Return before the upgrade</div>
+                <div class="def" id="p-ret-before-sub">—</div>
+            </div>
         </div>
         <div class="now-foot">
             <div id="asof-line">—</div>
@@ -603,7 +613,7 @@
             var chip = document.getElementById('trades-chip');
             var line = document.getElementById('asof-line');
             if (!P) {
-                ['p-trades','p-trades-sub','p-win','p-win-sub','p-pf','p-pf-sub','p-before','p-before-sub'].forEach(function (id) { put(id, '—'); });
+                ['p-trades','p-trades-sub','p-win','p-win-sub','p-pf','p-pf-sub','p-before','p-before-sub','p-ret','p-ret-sub','p-ret-before','p-ret-before-sub'].forEach(function (id) { put(id, '—'); });
                 chip.textContent = '—'; line.textContent = '—';
                 return;
             }
@@ -622,6 +632,12 @@
             if (P.before) {
                 put('p-before', P.before.winRate);
                 put('p-before-sub', (es ? P.before.label_es : P.before.label_en) + ' \u00b7 ' + P.before.trades + (es ? ' operaciones cerradas.' : ' closed trades.'));
+            }
+            put('p-ret', P.returnPct);
+            put('p-ret-sub', (es ? 'Sobre el dinero depositado, operaciones cerradas, después de comisiones. Hasta el ' : 'On money deposited, closed trades, after trade fees. Through ') + thru + '.');
+            if (P.before) {
+                put('p-ret-before', P.before.returnPct);
+                put('p-ret-before-sub', (es ? 'Mismo cálculo, ' : 'Same math, ') + (function (t) { return t.charAt(0).toLowerCase() + t.slice(1); })(es ? P.before.label_es : P.before.label_en) + '.');
             }
             chip.textContent = es
                 ? P.trades + ' operaciones desde el 18 nov (hasta ' + thru + ')'
