@@ -18,6 +18,7 @@ window.A84_NUMBERS = {
     wins: 40,
     winRate: "80.0%",
     profitFactor: "6.02",
+    returnPct: "+20.8%",
     points: [
       { date_en: "Nov 27", date_es: "27 nov", trades: 30, winRate: "76.7%", profitFactor: "9.39" },
       { date_en: "Dec 6", date_es: "6 dic", trades: 50, winRate: "80.0%", profitFactor: "6.02" }
@@ -26,7 +27,8 @@ window.A84_NUMBERS = {
       label_en: "Before the Nov 18 optimization (Jun 8 to Nov 17)",
       label_es: "Antes de la optimización del 18 nov (8 jun a 17 nov)",
       trades: 128,
-      winRate: "71.1%"
+      winRate: "71.1%",
+      returnPct: "-23.4%"
     }
   }
 };
