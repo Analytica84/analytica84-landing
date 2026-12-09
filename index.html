@@ -369,6 +369,11 @@
         .ncard .big.c1 { color: #00e676; } .ncard .big.c2 { color: #00e5ff; } .ncard .big.c3 { color: #ffea00; } .ncard .big.c4 { color: #ff9100; }
         .ncard .nm { font-size: 1rem; font-weight: 800; color: #f4f7fa; margin-top: 8px; }
         .ncard .def { font-size: .92rem; color: #c0c8d8; line-height: 1.55; margin-top: 6px; }
+        .phase-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 0 0 12px; padding-left: 14px; border-left: 4px solid #ff9100; }
+        .phase-head.p2 { border-left-color: #00e676; }
+        .phase-head .pt { font-size: 1.15rem; font-weight: 900; color: #fff; }
+        .phase-head .ps { font-size: .92rem; color: #aeb9c5; }
+        .phase-gap { margin-top: 30px; }
         .now-foot { text-align: center; color: #8a8a9a; font-size: .85rem; line-height: 1.7; margin-top: 18px; }
         .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
         .hcard { background: #000; border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 22px 24px; }
@@ -439,7 +444,7 @@
             </div>
             <div class="nh-stats">
                 <div class="nh-stat"><div class="nh-num">1BB+</div><div class="nh-desc" data-en="Over 1 billion FX volume traded<small>2021–2024 · OANDA verified</small>" data-es="Más de 1,000 millones de volumen FX operado<small>2021–2024 · Verificado por OANDA</small>">Over 1 billion FX volume traded<small>2021–2024 · OANDA verified</small></div></div>
-                <div class="nh-stat"><div class="nh-num">84.1%</div><div class="nh-desc" data-en="Win rate, real money<small>1,808 trades (OANDA) · 2021–2025</small>" data-es="Tasa de acierto, dinero real<small>1,808 operaciones (OANDA) · 2021–2025</small>">Win rate, real money<small>1,808 trades (OANDA) · 2021–2025</small></div></div>
+                <div class="nh-stat"><div class="nh-num">84.1%</div><div class="nh-desc" data-en="Win rate, real money<small>1,808 trades (OANDA) · 2021–2024</small>" data-es="Tasa de acierto, dinero real<small>1,808 operaciones (OANDA) · 2021–2024</small>">Win rate, real money<small>1,808 trades (OANDA) · 2021–2024</small></div></div>
             </div>
         </div>
     </section>
@@ -458,7 +463,7 @@
             </div>
             <div class="pcard">
                 <div class="big">84.1%</div>
-                <div class="what" data-en="Win rate, real money<small>1,808 trades (OANDA) · 2021–2025</small>" data-es="Tasa de acierto, dinero real<small>1,808 operaciones (OANDA) · 2021–2025</small>">Win rate, real money<small>1,808 trades (OANDA) · 2021–2025</small></div>
+                <div class="what" data-en="Win rate, real money<small>1,808 trades (OANDA) · 2021–2024</small>" data-es="Tasa de acierto, dinero real<small>1,808 operaciones (OANDA) · 2021–2024</small>">Win rate, real money<small>1,808 trades (OANDA) · 2021–2024</small></div>
             </div>
         </div>
     </section>
@@ -466,9 +471,9 @@
     <!-- 3 THEN VS NOW -->
     <section class="sec" id="now">
         <div class="sec-head">
-            <div class="sec-kicker" data-en="Then vs Now" data-es="Antes vs Ahora">Then vs Now</div>
-            <h2 data-en="The Nov 18 upgrade." data-es="La mejora del 18 de nov.">The Nov 18 upgrade.</h2>
-            <p data-en="Same method. Tighter risk rules. Here is what changed since Nov 18, 2026." data-es="El mismo método. Reglas de riesgo más estrictas. Esto es lo que cambió desde el 18 de nov de 2026.">Same method. Tighter risk rules. Here is what changed since Nov 18, 2026.</p>
+            <div class="sec-kicker" data-en="The Optimization Period" data-es="El Período de Optimización">The Optimization Period</div>
+            <h2 data-en="Hyperliquid. Jun 8 to Dec 6." data-es="Hyperliquid. Del 8 jun al 6 dic.">Hyperliquid. Jun 8 to Dec 6.</h2>
+            <p data-en="Real money on an optimization account. We keep working on risk rules, trade speed, profit factor and return. Nov 18 was the biggest upgrade." data-es="Dinero real en una cuenta de optimización. Seguimos mejorando las reglas de riesgo, la velocidad de las operaciones, el factor de beneficio y el rendimiento. El 18 de nov fue la mejora más grande.">Real money on an optimization account. We keep working on risk rules, trade speed, profit factor and return. Nov 18 was the biggest upgrade.</p>
         </div>
         <div class="chips">
             <span class="chip" data-en="Optimization account" data-es="Cuenta de optimización">Optimization account</span>
@@ -476,6 +481,26 @@
             <span class="chip" data-en="Until we scale" data-es="Hasta que escalemos">Until we scale</span>
             <span class="chip cy" data-en="Real money (Hyperliquid)" data-es="Dinero real (Hyperliquid)">Real money (Hyperliquid)</span>
             <span class="chip pk" id="trades-chip">—</span>
+        </div>
+        <div class="phase-head">
+            <span class="pt" data-en="Phase 1 · Jun 8 to Nov 17" data-es="Fase 1 · 8 jun a 17 nov">Phase 1 · Jun 8 to Nov 17</span>
+            <span class="ps" data-en="Adjusting along the way" data-es="Ajustando en el camino">Adjusting along the way</span>
+        </div>
+        <div class="now-grid">
+            <div class="ncard">
+                <div class="big c4" id="p-before">—</div>
+                <div class="nm" data-en="Win rate, Phase 1" data-es="Tasa de acierto, Fase 1">Win rate, Phase 1</div>
+                <div class="def" id="p-before-sub">—</div>
+            </div>
+            <div class="ncard">
+                <div class="big c4" id="p-ret-before">—</div>
+                <div class="nm" data-en="Return, Phase 1" data-es="Rendimiento, Fase 1">Return, Phase 1</div>
+                <div class="def" id="p-ret-before-sub">—</div>
+            </div>
+        </div>
+        <div class="phase-head p2 phase-gap">
+            <span class="pt" data-en="Phase 2 · Nov 18 to Dec 6" data-es="Fase 2 · 18 nov a 6 dic">Phase 2 · Nov 18 to Dec 6</span>
+            <span class="ps" data-en="After the big upgrade" data-es="Después de la gran mejora">After the big upgrade</span>
         </div>
         <div class="now-grid">
             <div class="ncard">
@@ -494,19 +519,9 @@
                 <div class="def" id="p-pf-sub">—</div>
             </div>
             <div class="ncard">
-                <div class="big c4" id="p-before">—</div>
-                <div class="nm" data-en="Win rate before the upgrade" data-es="Tasa de acierto antes de la mejora">Win rate before the upgrade</div>
-                <div class="def" id="p-before-sub">—</div>
-            </div>
-            <div class="ncard">
                 <div class="big c1" id="p-ret">—</div>
                 <div class="nm" data-en="Return since Nov 18" data-es="Rendimiento desde el 18 de nov">Return since Nov 18</div>
                 <div class="def" id="p-ret-sub">—</div>
-            </div>
-            <div class="ncard">
-                <div class="big c4" id="p-ret-before">—</div>
-                <div class="nm" data-en="Return before the upgrade" data-es="Rendimiento antes de la mejora">Return before the upgrade</div>
-                <div class="def" id="p-ret-before-sub">—</div>
             </div>
         </div>
         <div class="now-foot">
@@ -637,7 +652,7 @@
             put('p-ret-sub', (es ? 'Sobre el dinero depositado, operaciones cerradas, después de comisiones. Hasta el ' : 'On money deposited, closed trades, after trade fees. Through ') + thru + '.');
             if (P.before) {
                 put('p-ret-before', P.before.returnPct);
-                put('p-ret-before-sub', (es ? 'Mismo cálculo, ' : 'Same math, ') + (function (t) { return t.charAt(0).toLowerCase() + t.slice(1); })(es ? P.before.label_es : P.before.label_en) + '.');
+                put('p-ret-before-sub', (es ? 'Mismo cálculo, ' : 'Same math, ') + (es ? P.before.label_es : P.before.label_en) + '.');
             }
             chip.textContent = es
                 ? P.trades + ' operaciones desde el 18 nov (hasta ' + thru + ')'
