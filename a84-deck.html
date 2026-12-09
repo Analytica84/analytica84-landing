@@ -832,7 +832,7 @@
                                 <span>4</span>
                             </span>
                             <span class="brand-domain">analytica84.com</span>
-                            <span class="brand-window-badge tabular-nums">NOV 18–27, 2026</span>
+                            <span class="brand-window-badge tabular-nums">2026 · REAL MONEY</span>
                         </div>
                         <div class="brand-tagline" aria-label="Powered by Crayons: Trading so easy a kid can do it">
                             <span class="c-red">POWERED</span>
@@ -876,6 +876,7 @@
         </main>
     </div>
 
+    <script src="a84-numbers.js"></script>
     <script>
         (function () {
             "use strict";
@@ -906,13 +907,27 @@
                Merges Qwen-Combined-Pitch-Deck.html structure & media anchors
                with Nov 18–27, 2026 metrics from Qwen_markdown_20261127_zztehmxp7_2.md
                ===================================================================== */
+            /* COVER NUMBERS: read from a84-numbers.js (one place to update) */
+            var A84 = (window.A84_NUMBERS && window.A84_NUMBERS.progression) || {};
+            var A84B = A84.before || {};
+            var A84P0 = (A84.points && A84.points[0]) || {};
+            function n84(v) { return (v === undefined || v === null || v === "") ? "—" : String(v); }
+            var A84_THRU = String(A84.through_en || "").toUpperCase();
+            function f84(s) { var x = parseFloat(String(s).replace(/[^0-9.\-]/g, "")); return isNaN(x) ? null : x; }
+            function cut84(post, pre) { var a = f84(post), b = f84(pre); return (a === null || !b) ? "—" : String(Math.round((1 - a / b) * 100)); }
+            var A84_LOSSCUT = cut84(A84.avgLossPct, A84B.avgLossPct);
+            var A84_HOLDCUT = cut84(A84.avgHold, A84B.avgHold);
+            var A84_PAYX = (f84(A84.payoff) !== null && f84(A84B.payoff)) ? (f84(A84.payoff) / f84(A84B.payoff)).toFixed(1) : "—";
+            var A84_WINPP = (f84(A84.winRate) !== null && f84(A84B.winRate) !== null) ? (f84(A84.winRate) - f84(A84B.winRate)).toFixed(1) : "—";
+            (function () { var bd = document.querySelector(".brand-window-badge"); if (bd && A84_THRU) bd.textContent = "THROUGH " + A84_THRU + ", 2026"; })();
+
             var SLIDES = [
                 /* SLIDE 0 (TITLE / HERO) */
                 {
                     type: "hero",
                     pill: "HERO",
                     title: "ANALYTICA84 · STRUCTURAL INTELLIGENCE",
-                    subtitle: "RISK EVOLUTION · AI ENGINEERING · TRADER CALL",
+                    subtitle: "RISK EVOLUTION · REAL MONEY · THROUGH " + A84_THRU,
                     headerColor: "yellow",
                     image: {
                         src: "logo.png",
@@ -922,10 +937,10 @@
                     },
                     quote: "\"Finds the opportunities. You make the call...\"",
                     kpis: [
-                        { label: "POST WIN RATE", value: "76.67%", badge: "▲ +11.59 PP", color: "green" },
-                        { label: "PROFIT FACTOR", value: "6.28", badge: "▲ VS 0.74 PRE", color: "cyan" },
-                        { label: "DEFICIT RECOVERY", value: "112.7%", badge: "▲ >100% CLEARED", color: "yellow" },
-                        { label: "MAX WIN STREAK", value: "23 TRADES", badge: "✓ NOV 25–27", color: "pink" }
+                        { label: "WIN RATE SINCE NOV 18", value: n84(A84.winRate), badge: "▲ VS " + n84(A84B.winRate) + " PHASE 1", color: "green" },
+                        { label: "PROFIT FACTOR", value: n84(A84.profitFactor), badge: "NOV 27: " + n84(A84P0.profitFactor), color: "cyan" },
+                        { label: "RETURN SINCE NOV 18", value: n84(A84.returnPct), badge: "▲ VS " + n84(A84B.returnPct) + " PHASE 1", color: "yellow" },
+                        { label: "CLOSED TRADES", value: n84(A84.trades), badge: "✓ THROUGH " + A84_THRU, color: "pink" }
                     ],
                     callouts: [
                         { sign: "✓", label: "FOUNDER", val: "WILLIAM MARTINEZ", color: "cyan" },
@@ -950,17 +965,17 @@
                     kpis: [
                         { label: "HISTORICAL SCALE", value: "1BB+", badge: "✓ 2021–2024 OANDA", color: "green" },
                         { label: "OANDA WIN RATE", value: "84.1%", badge: "✓ 1,808 TRADES", color: "cyan" },
-                        { label: "2026 FOCUS", value: "RISK + PAYOFF", badge: "▲ TIGHTER LOSSES", color: "yellow" },
+                        { label: "2026 FOCUS", value: "RISK · SPEED · ROI", badge: "▲ HYPERLIQUID JUN–DEC", color: "yellow" },
                         { label: "EXECUTION MODEL", value: "DASHBOARD", badge: "✓ NOT A SIGNAL BOT", color: "pink" }
                     ],
                     callouts: [
                         { sign: "✓", label: "LIVE THROUGHPUT", val: "1BB+ (2021–24)", color: "green" },
                         { sign: "✓", label: "VERIFIED SAMPLE", val: "1,808 TRADES", color: "cyan" },
-                        { sign: "▲", label: "2026 UPGRADE", val: "+71.6% AVG WIN", color: "yellow" }
+                        { sign: "▲", label: "2026 OPTIMIZATION", val: "HYPERLIQUID · REAL MONEY", color: "yellow" }
                     ],
                     points: [
-                        "Proven multi-year foundation before 2026 risk refinements.",
-                        "2026 upgrade targets downside containment and payoff asymmetry.",
+                        "Proven multi-year foundation before the 2026 optimization.",
+                        "The 2026 optimization works on risk, speed of trades and return.",
                         "Intermarket dashboard surfaces structure; trader makes final call."
                     ]
                 },
@@ -983,14 +998,14 @@
                     rightColor: "green",
                     rightPoints: [
                         "Forward structural reads across stacked timeframes.",
-                        "Tighter invalidation & disciplined loss containment (-64.5%).",
+                        "Tighter invalidation & disciplined loss containment.",
                         "Human-in-the-loop control over final order execution."
                     ],
                     kpis: [
-                        { label: "AVG LOSS CUT", value: "-64.5%", badge: "✓ POST NOV 18", color: "green" },
-                        { label: "HOLD TIME CUT", value: "-47.3%", badge: "✓ 7.25H → 3.82H", color: "cyan" },
-                        { label: "PAYOFF SHIFT", value: "1.91", badge: "▲ VS 0.39 PRE", color: "yellow" },
-                        { label: "MAX LOSS STREAK", value: "4 TRADES", badge: "✓ AUG VOLATILITY", color: "red" }
+                        { label: "AVG LOSS (% OF TRADE SIZE)", value: n84(A84.avgLossPct), badge: "▲ VS " + n84(A84B.avgLossPct) + " PHASE 1", color: "green" },
+                        { label: "AVG HOLD TIME", value: n84(A84.avgHold), badge: "▲ VS " + n84(A84B.avgHold) + " PHASE 1", color: "cyan" },
+                        { label: "PAYOFF RATIO", value: n84(A84.payoff), badge: "▲ VS " + n84(A84B.payoff) + " PHASE 1", color: "yellow" },
+                        { label: "PROFIT FACTOR", value: n84(A84.profitFactor), badge: "▲ VS " + n84(A84B.profitFactor) + " PHASE 1", color: "pink" }
                     ]
                 },
 
@@ -1054,8 +1069,8 @@
                     kpis: [
                         { label: "SYSTEM BUILD", value: "~80%", badge: "✓ CORE COMPLETE", color: "green" },
                         { label: "TIMEFRAMES", value: "4H–1M", badge: "✓ LIVE TARGETS", color: "cyan" },
-                        { label: "FEE DRAG POST", value: "0.0237%", badge: "✓ -19.9% VS PRE", color: "yellow" },
-                        { label: "7D & 14D SHARE", value: "100%", badge: "▲ POST-ADJ FLOW", color: "pink" }
+                        { label: "MARKETS TRADED", value: n84(A84.marketsTraded), badge: "✓ HYPERLIQUID", color: "yellow" },
+                        { label: "LIVE TRADING", value: "REAL MONEY", badge: "✓ SMALL SIZE · UNTIL WE SCALE", color: "pink" }
                     ],
                     points: [
                         "Multi-timeframe structural dashboard (4h, 1h, 15m, 5m, 1m) with Top/Bottom boundaries.",
@@ -1092,112 +1107,55 @@
                     ]
                 },
 
-                /* SLIDE 6 (06 • 2026 LIVE TESTING WINDOW — UPDATED THROUGH NOV 27) */
-                {
-                    type: "testing-window",
-                    pill: "06 · NOV 18–27",
-                    title: "06 · 2026 LIVE TESTING WINDOW",
-                    subtitle: "JUN 7 20:24:21 – NOV 27 11:30:58 · POST-ADJ NOV 18 18:12+",
-                    headerColor: "purple",
-                    kpis: [
-                        { label: "POST WIN RATE", value: "76.67%", badge: "▲ +11.59 PP (VS 65.08%)", color: "green" },
-                        { label: "POST PROFIT FACTOR", value: "6.28", badge: "▲ VS 0.74 PRE-ADJ", color: "cyan" },
-                        { label: "POST PAYOFF RATIO", value: "1.91", badge: "▲ VS 0.39 PRE-ADJ", color: "yellow" },
-                        { label: "MAX WIN STREAK", value: "23", badge: "✓ LATE NOV 25–27", color: "pink" }
-                    ],
-                    callouts: [
-                        { sign: "✓", label: "POST CLOSED TRADES", val: "30 (71 FILLS)", color: "green" },
-                        { sign: "✓", label: "FULL AUDIT SAMPLE", val: "156 TRADES / 386 FILLS", color: "cyan" },
-                        { sign: "✓", label: "MAX LOSS STREAK", val: "4 CONSECUTIVE", color: "orange" }
-                    ],
-                    bars: [
-                        { label: "POST-ADJ VOLUME SHARE (ALL-TIME)", disp: "40.9%", pct: 40.9, color: "green" },
-                        { label: "PRE-ADJ VOLUME SHARE (ALL-TIME)", disp: "59.1%", pct: 59.1, color: "orange" },
-                        { label: "POST-ADJ FILLS SHARE (71 / 386)", disp: "18.4%", pct: 18.4, color: "cyan" },
-                        { label: "7D & 14D ROLLING POST-ADJ SHARE", disp: "100%", pct: 100, color: "pink" }
-                    ]
-                },
-
-                /* SLIDE 7 (07 • BEFORE VS. AFTER NOV 18 UPGRADE — UPDATED) */
+                /* SLIDE 6 (06 • PHASE 1 VS PHASE 2) */
                 {
                     type: "before-after",
-                    pill: "07 · THEN VS NOW",
-                    title: "07 · BEFORE VS. AFTER NOV 18 UPGRADE",
-                    subtitle: "126 PRE-ADJUSTMENT TRADES VS. 30 POST-ADJUSTMENT TRADES",
+                    pill: "06 · PHASE 1 VS 2",
+                    title: "06 · PHASE 1 VS. PHASE 2",
+                    subtitle: "REAL MONEY · HYPERLIQUID · THROUGH " + A84_THRU,
                     headerColor: "pink",
+                    cols: ["METRIC", "PHASE 1 · JUN 8–NOV 17 (" + n84(A84B.trades) + " TRADES)", "PHASE 2 · NOV 18–" + A84_THRU + " (" + n84(A84.trades) + " TRADES)", "CHANGE"],
                     rows: [
-                        { metric: "WIN RATE", pre: "65.08%", post: "76.67%", impact: "+11.59 PP", color: "green" },
-                        { metric: "PROFIT FACTOR", pre: "0.74", post: "6.28", impact: "▲ +5.54 LEAP", color: "cyan" },
-                        { metric: "PAYOFF RATIO", pre: "0.39", post: "1.91", impact: "▲ NEARLY 2X", color: "yellow" },
-                        { metric: "AVG WIN SIZE", pre: "BASELINE", post: "+71.6%", impact: "+71.6% SCALED UP", color: "green" },
-                        { metric: "AVG LOSS SIZE", pre: "BASELINE", post: "-64.5%", impact: "-64.5% CUT", color: "cyan" },
-                        { metric: "AVG HOLDING TIME", pre: "7.25 HOURS", post: "3.82 HOURS", impact: "-47.3% FASTER", color: "pink" },
-                        { metric: "FEE DRAG", pre: "0.0296%", post: "0.0237%", impact: "-19.9% LOWER", color: "orange" }
+                        { metric: "WIN RATE", pre: n84(A84B.winRate), post: n84(A84.winRate), impact: "▲ +" + A84_WINPP + " PP", color: "green" },
+                        { metric: "PROFIT FACTOR", pre: n84(A84B.profitFactor), post: n84(A84.profitFactor), impact: "▲ BELOW 1.0 TO ABOVE 6", color: "cyan" },
+                        { metric: "PAYOFF RATIO", pre: n84(A84B.payoff), post: n84(A84.payoff), impact: "▲ " + A84_PAYX + "X", color: "yellow" },
+                        { metric: "AVG LOSS (% OF TRADE SIZE)", pre: n84(A84B.avgLossPct), post: n84(A84.avgLossPct), impact: "▲ " + A84_LOSSCUT + "% SMALLER", color: "green" },
+                        { metric: "AVG HOLD TIME", pre: n84(A84B.avgHold), post: n84(A84.avgHold), impact: "▲ " + A84_HOLDCUT + "% FASTER", color: "pink" },
+                        { metric: "RETURN (CLOSED TRADES, AFTER FEES)", pre: n84(A84B.returnPct), post: n84(A84.returnPct), impact: "▲ NEGATIVE TO POSITIVE", color: "cyan" }
                     ]
                 },
 
-                /* SLIDE 8 (08 • DRAWDOWN DISCIPLINE) */
-                {
-                    type: "drawdown",
-                    pill: "08 · DRAWDOWN",
-                    title: "08 · DRAWDOWN DISCIPLINE",
-                    subtitle: "112.7% (>100%) DEFICIT RECOVERY & NET-POSITIVE FLIP",
-                    headerColor: "red",
-                    kpis: [
-                        { label: "DEFICIT RECOVERED", value: "112.7%", badge: "▲ >100% CLEARED", color: "green" },
-                        { label: "CUMULATIVE PNL", value: "NET POSITIVE", badge: "✓ POST-NOV 18 FLIP", color: "yellow" },
-                        { label: "AVG LOSS SHIFT", value: "-64.5%", badge: "✓ TIGHTER RISK", color: "cyan" },
-                        { label: "HOLD DURATION", value: "3.82H", badge: "✓ -47.3% EXPOSURE", color: "pink" }
-                    ],
-                    leftHeading: "PURE TRADING RECOVERY",
-                    leftColor: "green",
-                    leftPoints: [
-                        "Recovered 112.7% of peak-to-trough CSV trading deficit.",
-                        "Cumulative closed-trade performance pushed into net-positive.",
-                        "Faster 3.82h average hold & -64.5% loss size stabilized curve."
-                    ],
-                    rightHeading: "HYPERLIQUID UI DRAWDOWN NOTE",
-                    rightColor: "yellow",
-                    rightPoints: [
-                        "Native UI % drawdown uses Total Account Equity.",
-                        "External withdrawals lower equity and distort UI % drawdown.",
-                        "Pure trading P&L separates cash-flow moves from edge."
-                    ]
-                },
-
-                /* SLIDE 9 (09 • CROSS-MARKET REACH — UPDATED NOV 27) */
+                /* SLIDE 7 (07 • CROSS-MARKET REACH) */
                 {
                     type: "markets",
-                    pill: "09 · MARKETS",
-                    title: "09 · CROSS-MARKET REACH",
-                    subtitle: "386 FILLS · NOTIONAL VOLUME & SHORT / LONG SPLIT",
+                    pill: "07 · MARKETS",
+                    title: "07 · CROSS-MARKET REACH",
+                    subtitle: n84(A84.marketsTraded) + " MARKETS TRADED · JUN 8–" + A84_THRU + " · HYPERLIQUID",
                     headerColor: "orange",
                     kpis: [
-                        { label: "SHORT VOLUME", value: "58.8%", badge: "▲ 56.0% SHORT FILLS", color: "pink" },
-                        { label: "LONG VOLUME", value: "41.2%", badge: "▲ 44.0% LONG FILLS", color: "green" },
-                        { label: "BTC SHARE", value: "22.5% VOL", badge: "21.2% FILLS (82)", color: "orange" },
-                        { label: "S&P 500 SHARE", value: "21.8% VOL", badge: "14.2% FILLS (55)", color: "cyan" }
+                        { label: "CRYPTO", value: "BTC · XLM · SOL", badge: "✓ XRP · HYPE · MORE", color: "orange" },
+                        { label: "STOCK INDEX", value: "S&P 500", badge: "✓ TRADED LIVE", color: "green" },
+                        { label: "ENERGY & METALS", value: "OIL · GOLD", badge: "✓ BRENT · WTI · GOLD", color: "yellow" },
+                        { label: "FOREX", value: "EURUSD", badge: "✓ TRADED LIVE", color: "cyan" }
                     ],
-                    bars: [
-                        { label: "BTC · 21.2% FILLS (82)", disp: "22.5% VOL", pct: 22.5, color: "orange" },
-                        { label: "S&P 500 · 14.2% FILLS (55)", disp: "21.8% VOL", pct: 21.8, color: "green" },
-                        { label: "XLM · 21.0% FILLS (81)", disp: "17.6% VOL", pct: 17.6, color: "cyan" },
-                        { label: "BRENT OIL · 13.0% FILLS (50)", disp: "13.0% VOL", pct: 13.0, color: "yellow" },
-                        { label: "EURUSD · 5.2% FILLS (20)", disp: "9.3% VOL", pct: 9.3, color: "purple" },
-                        { label: "OTHER (PUMP, XRP, WTI, GOLD, SOL, HYPE) · 25.4%", disp: "15.8% VOL", pct: 15.8, color: "pink" }
+                    groupsLabel: "MARKETS TRADED WITH THE SAME METHOD",
+                    groups: [
+                        "Crypto: BTC, XLM, SOL, XRP, HYPE and others.",
+                        "Stock index: S&P 500.",
+                        "Energy and metals: Brent oil, WTI oil, gold.",
+                        "Forex: EURUSD."
                     ],
                     callouts: [
-                        { sign: "▲", label: "SHORT EXPOSURE", val: "58.8% VOL / 56.0% FILLS", color: "pink" },
-                        { sign: "▲", label: "LONG EXPOSURE", val: "41.2% VOL / 44.0% FILLS", color: "green" },
-                        { sign: "✓", label: "MULTI-ASSET REACH", val: "CRYPTO · IDX · OIL · FX", color: "cyan" }
+                        { sign: "✓", label: "MULTI-ASSET REACH", val: "CRYPTO · INDEX · OIL · GOLD · FX", color: "cyan" },
+                        { sign: "✓", label: "ONE METHOD", val: "CRAYON INTERMARKET READ", color: "green" }
                     ]
                 },
 
-                /* SLIDE 10 (10 • STRATEGIC ROADMAP) */
+                /* SLIDE 8 (08 • STRATEGIC ROADMAP) */
                 {
                     type: "roadmap",
-                    pill: "10 · ROADMAP",
-                    title: "10 · STRATEGIC ROADMAP",
+                    pill: "08 · ROADMAP",
+                    title: "08 · STRATEGIC ROADMAP",
                     subtitle: "PHASED PROGRESSION · VALIDATION TO MEASURED SCALE",
                     headerColor: "yellow",
                     phases: [
@@ -1231,19 +1189,19 @@
                     ]
                 },
 
-                /* SLIDE 11 (11 • CLOSING SUMMARY) */
+                /* SLIDE 9 (09 • CLOSING SUMMARY) */
                 {
                     type: "closing",
-                    pill: "11 · SUMMARY",
-                    title: "11 · PROVEN EDGE. SHARPER RISK. BUILT TO SCALE.",
+                    pill: "09 · SUMMARY",
+                    title: "09 · PROVEN EDGE. SHARPER RISK. BUILT TO SCALE.",
                     subtitle: "WILLIAM MARTINEZ · ANALYTICA84.COM",
                     headerColor: "green",
                     quote: "\"Finds the opportunities. You make the call...\"",
                     callouts: [
                         { sign: "✓", label: "2021–2024 OANDA SCALE", val: "1BB+ · 84.1% (1,808 TRADES)", color: "cyan" },
-                        { sign: "▲", label: "DEFICIT RECOVERY", val: "112.7% (>100% NET-POSITIVE)", color: "green" },
-                        { sign: "▲", label: "POST-NOV 18 EFFICIENCY", val: "76.67% WR · 6.28 PF · 1.91 PR", color: "yellow" },
-                        { sign: "▲", label: "STREAK & SPEED", val: "23 WIN STREAK · 3.82H HOLD", color: "pink" },
+                        { sign: "▲", label: "PHASE 2 · NOV 18–" + A84_THRU, val: n84(A84.winRate) + " WIN RATE · " + n84(A84.profitFactor) + " PF · " + n84(A84.returnPct) + " RETURN", color: "green" },
+                        { sign: "▲", label: "RISK & SPEED", val: n84(A84.avgLossPct) + " AVG LOSS · " + n84(A84.avgHold) + " AVG HOLD", color: "yellow" },
+                        { sign: "✓", label: "MARKETS", val: n84(A84.marketsTraded) + " · CRYPTO · INDEX · OIL · GOLD · FX", color: "pink" },
                         { sign: "✓", label: "ENGINEERING STATUS", val: "~80% BUILT · RISK-FIRST", color: "purple" }
                     ],
                     disclaimer: "Analytical and educational market visualization software. Analytica84 provides structural market intelligence; all trading and execution decisions remain solely with the user."
@@ -1583,7 +1541,7 @@
                     var tbl = el("table", "data-table tabular-nums");
                     var thead = document.createElement("thead");
                     var hTr = document.createElement("tr");
-                    ["METRIC", "PRE-ADJUSTMENT (126 TRADES)", "POST-ADJUSTMENT (30 TRADES)", "NET SHIFT"].forEach(function (h) {
+                    (slide.cols || ["METRIC", "BEFORE", "AFTER", "CHANGE"]).forEach(function (h) {
                         hTr.appendChild(el("th", null, h));
                     });
                     thead.appendChild(hTr);
@@ -1627,12 +1585,12 @@
                     var mkSplit = el("div", "grid-split-12");
                     var mkBars = el("div", "span-7 showcase-box");
                     mkBars.style.borderColor = CRAYONS.orange.border;
-                    mkBars.appendChild(el("div", "box-label c-orange", "NOTIONAL VOLUME SHARE BY MARKET"));
-                    mkBars.appendChild(makeBenchmarkBars(slide.bars));
+                    mkBars.appendChild(el("div", "box-label c-orange", slide.groupsLabel || "MARKETS"));
+                    mkBars.appendChild(makeBulletList(slide.groups || [], "orange"));
 
                     var mkCalls = el("div", "span-5 showcase-box");
                     mkCalls.style.borderColor = CRAYONS.cyan.border;
-                    mkCalls.appendChild(el("div", "box-label c-cyan", "DIRECTION & ASSET REACH"));
+                    mkCalls.appendChild(el("div", "box-label c-cyan", "ASSET REACH"));
                     mkCalls.appendChild(makeCalloutStack(slide.callouts));
 
                     mkSplit.appendChild(mkBars);
