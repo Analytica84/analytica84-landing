@@ -787,6 +787,10 @@
             .stage-main { padding: 20px 14px 28px 14px; gap: 20px; }
             .grid-4 { grid-template-columns: 1fr; gap: 14px; }
             .bottom-nav .btn { flex: 1; }
+            /* Summary rows on a phone: label on top, value underneath, value may wrap */
+            .callout-stack.stack-phone .callout-row { flex-direction: column; align-items: flex-start; gap: 10px; }
+            .callout-stack.stack-phone .callout-left { width: 100%; }
+            .callout-stack.stack-phone .callout-val { white-space: normal; overflow-wrap: anywhere; text-align: left; width: 100%; line-height: 1.25; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1620,7 +1624,9 @@
                     cBox.appendChild(el("div", "hero-quote", slide.quote));
                     cBox.appendChild(el("div", "box-sub", "WILLIAM MARTINEZ · FOUNDER · ANALYTICA84.COM"));
                     stage.appendChild(cBox);
-                    stage.appendChild(makeCalloutStack(slide.callouts));
+                    var sumStack = makeCalloutStack(slide.callouts);
+                    sumStack.classList.add("stack-phone");
+                    stage.appendChild(sumStack);
                     stage.appendChild(el("div", "disclaimer-box", slide.disclaimer));
                 }
 
