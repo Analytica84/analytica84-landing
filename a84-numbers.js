@@ -12,20 +12,21 @@ window.A84_NUMBERS = {
   progression: {
     since_en: "Nov 18 upgrade",
     since_es: "mejora del 18 nov",
-    through_en: "Dec 6",
-    through_es: "6 dic",
-    trades: 50,
-    wins: 40,
-    winRate: "80.0%",
-    profitFactor: "6.02",
-    returnPct: "+20.8%",
-    payoff: "1.51",
-    avgLossPct: "-0.48%",
+    through_en: "Dec 26",
+    through_es: "26 dic",
+    trades: 74,
+    wins: 62,
+    winRate: "83.8%",
+    profitFactor: "6.32",
+    returnPct: "+27.8%",
+    payoff: "1.22",
+    avgLossPct: "-0.49%",
     avgHold: "4.8H",
     marketsTraded: 13,
     points: [
       { date_en: "Nov 27", date_es: "27 nov", trades: 30, winRate: "76.7%", profitFactor: "9.39" },
-      { date_en: "Dec 6", date_es: "6 dic", trades: 50, winRate: "80.0%", profitFactor: "6.02" }
+      { date_en: "Dec 6", date_es: "6 dic", trades: 50, winRate: "80.0%", profitFactor: "6.02" },
+      { date_en: "Dec 26", date_es: "26 dic", trades: 74, winRate: "83.8%", profitFactor: "6.32" }
     ],
     before: {
       label_en: "Jun 8 to Nov 17",
