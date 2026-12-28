@@ -1019,7 +1019,6 @@
                     ],
                     kpis: [
                         { label: "AVG LOSS (% OF TRADE SIZE)", value: n84(A84.avgLossPct), badge: "▲ VS " + n84(A84B.avgLossPct) + " PHASE 1", color: "green" },
-                        { label: "AVG HOLD TIME", value: n84(A84.avgHold), badge: "▲ VS " + n84(A84B.avgHold) + " PHASE 1", color: "cyan" },
                         { label: "PAYOFF RATIO", value: n84(A84.payoff), badge: "▲ VS " + n84(A84B.payoff) + " PHASE 1", color: "yellow" },
                         { label: "PROFIT FACTOR", value: n84(A84.profitFactor), badge: "▲ VS " + n84(A84B.profitFactor) + " PHASE 1", color: "pink" }
                     ]
@@ -1136,7 +1135,6 @@
                         { metric: "PROFIT FACTOR", pre: n84(A84B.profitFactor), post: n84(A84.profitFactor), impact: "▲ BELOW 1.0 TO ABOVE 6", color: "cyan" },
                         { metric: "PAYOFF RATIO", pre: n84(A84B.payoff), post: n84(A84.payoff), impact: "▲ " + A84_PAYX + "X", color: "yellow" },
                         { metric: "AVG LOSS (% OF TRADE SIZE)", pre: n84(A84B.avgLossPct), post: n84(A84.avgLossPct), impact: "▲ " + A84_LOSSCUT + "% SMALLER", color: "green" },
-                        { metric: "AVG HOLD TIME", pre: n84(A84B.avgHold), post: n84(A84.avgHold), impact: "▲ " + A84_HOLDCUT + "% FASTER", color: "pink" },
                         { metric: "RETURN (CLOSED TRADES, AFTER FEES)", pre: n84(A84B.returnPct), post: n84(A84.returnPct), impact: "▲ NEGATIVE TO POSITIVE", color: "cyan" }
                     ]
                 },
@@ -1216,7 +1214,7 @@
                     callouts: [
                         { sign: "✓", label: "2021–2024 OANDA SCALE", val: "1BB+ · 84.1% (1,808 TRADES)", color: "cyan" },
                         { sign: "▲", label: "PHASE 2 · NOV 18–" + A84_THRU, val: n84(A84.winRate) + " WIN RATE · " + n84(A84.profitFactor) + " PF · " + n84(A84.returnPct) + " RETURN", color: "green" },
-                        { sign: "▲", label: "RISK & SPEED", val: n84(A84.avgLossPct) + " AVG LOSS · " + n84(A84.avgHold) + " AVG HOLD", color: "yellow" },
+                        { sign: "▲", label: "RISK", val: n84(A84.avgLossPct) + " AVG LOSS", color: "yellow" },
                         { sign: "✓", label: "MARKETS", val: n84(A84.marketsTraded) + " · CRYPTO · INDEX · OIL · GOLD · FX", color: "pink" },
                         { sign: "✓", label: "ENGINEERING STATUS", val: "~80% BUILT · RISK-FIRST", color: "purple" }
                     ],
